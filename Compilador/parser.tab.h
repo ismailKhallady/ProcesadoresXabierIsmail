@@ -142,8 +142,10 @@ union YYSTYPE
 	int entero;       // literales enteros
 	float real;       // literales reales
 	char caracter;    // literales caracter
+	atributoExpresion expresion;
+	int place;
 
-#line 147 "parser.tab.h"
+#line 149 "parser.tab.h"
 
 };
 typedef union YYSTYPE YYSTYPE;

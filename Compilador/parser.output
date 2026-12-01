@@ -281,7 +281,7 @@ Nonterminals, with rules where they appear
     listaDCte (91)
         on left: 35 36
         on right: 16 35
-    literal (92)
+    literal <expresion> (92)
         on left: 37 38 39 40 41 42
         on right: 35 67
     listaDVar (93)
@@ -299,13 +299,13 @@ Nonterminals, with rules where they appear
     declSal (97)
         on left: 51
         on right: 48 49
-    expresion (98)
+    expresion <expresion> (98)
         on left: 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68
         on right: 23 25 52 53 54 55 56 57 58 59 60 61 62 63 64 65 77 86 87 88 92 93 95 105 106
     oprel (99)
         on left: 69 70 71 72 73 74
         on right: 64
-    operando (100)
+    operando <place> (100)
         on left: 75 76 77 78
         on right: 66 76 77 78 86
     instrucciones (101)

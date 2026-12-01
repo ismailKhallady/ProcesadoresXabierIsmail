@@ -38,7 +38,7 @@ int buscar(char *nombre) {
     return -1; // Retorna -1 si no se encuentra el símbolo
 }
 
-NombreDeTipo consultarTipo(int pos) {
+NombreDeTipoT consultarTipo(int pos) {
     return tabla[pos].tipo;
 }
 
@@ -50,5 +50,5 @@ int newTemp(NombreDeTipoT tipo) {
     char nombre[MAX_NOMBRE];
     numTemporales++;
     sprintf(nombre, "t%d", numTemporales);
-
+    return insertar(strdup(nombre), tipo);
 }
