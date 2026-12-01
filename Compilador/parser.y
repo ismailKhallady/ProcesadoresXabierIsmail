@@ -155,7 +155,14 @@ listaDCte
 	| /* vacio */	{ }
 	;
 literal
-	: literalEnteroTK	{ }
+	: literalEnteroTK	{ 
+		char buffer[MAX_NOMBRE];
+		sprintf(buffer, "%d", $1);
+		$$.place = insertar(strdup(buffer), ENTERO);
+		$$.type = ENTERO;
+		$$.verdadero = NULL;
+		$$.falso = NULL;
+	}
 	| literalRealTK	{ }
 	| literalCaracterTK	{ }
 	| literalCadenaTK	{ }
@@ -200,7 +207,34 @@ declSal
   * sola "expresion" y dejamos que la comprobacion de tipos (paso 2) decida si
   * una expresion es numerica o booleana. */
 expresion
-	: expresion masTK expresion	{ }
+	: expresion masTK expresion	{ 
+		int t;
+		if ($1.type == ENTERO && $3.type == ENTERO) {
+			t = newTemp(ENTERO);
+			gen(SUMA_ENTERA, $1.place, $3.place, t);
+			$$.type = ENTERO;
+		} else if ($1.type == REAL && $3.type == REAL){
+			t = newTemp(REAL);
+			gen(SUMA_REAL, $1.place, $3.place, t);
+			$$.type = REAL;
+		} else if ($1.type == ENTERO && $3.type == REAL){
+			t = newTemp(REAL);
+			gen(INTTOREAL, $1.place, -1, t);
+			gen(SUMA_REAL, t, $3.place, t);
+			$$.type = REAL;
+		} else if ($1.type == REAL && $3.type == ENTERO){
+			t = newTemp(REAL);
+			gen(INTTOREAL, $3.place, -1, t);
+			gen(SUMA_REAL, $1.place, t, t);
+			$$.type = REAL;
+		} else{
+			yyerror("tipos incompatibles en la suma");
+			YYABORT;
+		}
+		$$.place = t;
+		$$.verdadero = NULL;
+		$$.falso = NULL;
+	}
 	| expresion menosTK expresion	{ }
 	| expresion porTK expresion	{ }
 	| expresion divRealTK expresion	{ }
@@ -213,14 +247,14 @@ expresion
 	| expresion oTK expresion	{ }
 	| noTK expresion	{ }
 	| expresion oprel expresion %prec igualTK	{ }
-	| parIzqTK expresion parDerTK	{ }
+	| parIzqTK expresion parDerTK	{ $$ = $2; }
 	| operando	{ 
 			$$.place = $1; 
 			$$.type = consultarTipo($1);
 			$$.verdadero = NULL;
 			$$.falso = NULL;
 		}
-	| literal	{ }
+	| literal	{ $$ = $1; }
 	| funcionLl	{ }
 	;
 oprel
