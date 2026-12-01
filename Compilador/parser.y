@@ -57,7 +57,7 @@
  // Operadores y simbolos
 %token asignacionTK subrangoTK entoncesTK sinoSiTK
 %token menorTK mayorTK igualTK menorIgualTK mayorIgualTK distintoTK
-%token masTK menosTK porTK divRealTK potenciaTK
+%token masTK menosTK porTK divRealTK
 %token parIzqTK parDerTK corchIzqTK corchDerTK
 %token comaTK puntoYComaTK puntoTK dosPuntosTK
 
@@ -68,7 +68,6 @@
 %nonassoc igualTK distintoTK menorTK mayorTK menorIgualTK mayorIgualTK
 %left masTK menosTK
 %left porTK divRealTK divTK modTK
-%right potenciaTK
 %right UNARIO                       // - y + unarios (se usa con %prec)
 %left puntoTK corchIzqTK refTK      // acceso a campo, a tabla y desreferencia
 
@@ -164,7 +163,14 @@ literal
 		$$.verdadero = NULL;
 		$$.falso = NULL;
 	}
-	| literalRealTK	{ }
+	| literalRealTK	{ 
+		char buffer[MAX_NOMBRE];
+		sprintf(buffer, "%f", $1);
+		$$.place = insertar(strdup(buffer), REAL);
+		$$.type = REAL;
+		$$.verdadero = NULL;
+		$$.falso = NULL;
+	}
 	| literalCaracterTK	{ }
 	| literalCadenaTK	{ }
 	| verdaderoTK	{ }
@@ -300,7 +306,7 @@ expresion
 			t2 = newTemp(REAL);
 			gen(INTTOREAL, $1.place, -1, t1);
 			gen(INTTOREAL, $3.place, -1, t2);
-			gen(DIVISION_REAL, $1.place, $3.place, t);
+			gen(DIVISION_REAL, t1, t2, t);
 			$$.type = REAL;
 		} else if ($1.type == REAL && $3.type == REAL){
 			t = newTemp(REAL);
@@ -316,7 +322,7 @@ expresion
 			gen(INTTOREAL, $3.place, -1, t);
 			gen(DIVISION_REAL, $1.place, t, t);
 			$$.type = REAL;
-		} else{
+		} else {
 			yyerror("tipos incompatibles en la divisón real");
 			YYABORT;
 		}
@@ -330,7 +336,7 @@ expresion
 			t = newTemp(ENTERO);
 			gen(DIVISION_ENTERA, $1.place, $3.place, t);
 			$$.type = ENTERO;
-		} else{
+		} else {
 			yyerror("tipos incompatibles en la divisón entera");
 			YYABORT;
 		}
@@ -344,7 +350,7 @@ expresion
 			t = newTemp(ENTERO);
 			gen(MODULO, $1.place, $3.place, t);
 			$$.type = ENTERO;
-		} else{
+		} else {
 			yyerror("tipos incompatibles en el módulo");
 			YYABORT;
 		}
@@ -352,9 +358,31 @@ expresion
 		$$.verdadero = NULL;
 		$$.falso = NULL;
 	}
-	| expresion potenciaTK expresion { }
-	| menosTK expresion %prec UNARIO	{ }
-	| masTK expresion %prec UNARIO	{ }
+	| masTK expresion %prec UNARIO	{ 
+		if ($2.type != ENTERO && $2.type != REAL) {
+			yyerror("tipo incompatible en el más unario");
+			YYABORT;
+		}
+		$$ = $2;
+	}
+	| menosTK expresion %prec UNARIO	{
+		int t; 
+		if ($2.type == ENTERO) {
+			t = newTemp(ENTERO);
+			gen(MENOS_ENTERO, $2.place, -1, t);
+			$$.type = ENTERO;
+		} else if ($2.type == REAL) {
+			t = newTemp(REAL);
+			gen(MENOS_REAL, $2.place, -1, t);
+			$$.type = REAL;
+		} else {
+			yyerror("tipo incompatible en el menos unario");
+			YYABORT;
+		}
+		$$.place = t;
+		$$.verdadero = NULL;
+		$$.falso = NULL;
+	}
 	| expresion yTK expresion	{ }
 	| expresion oTK expresion	{ }
 	| noTK expresion	{ }
@@ -373,7 +401,14 @@ oprel
 	: menorTK | mayorTK | igualTK | menorIgualTK | mayorIgualTK | distintoTK	{ }
 	;
 operando
-	: identificadorTK	{ $$ = buscar($1); }
+	: identificadorTK	{ 
+		if (buscar($1) == -1){
+			yyerror("Variable no declarada"); 
+			YYABORT;
+		} else {
+			$$ = buscar($1); 
+		}
+	}
 	| operando puntoTK identificadorTK	{ }
 	| operando corchIzqTK expresion corchDerTK	{ }
 	| operando refTK	{ }
@@ -396,7 +431,20 @@ instruccion
 	| accionLl	{ }
 	;
 asignacion
-	: operando asignacionTK expresion	{ gen(ASIGNACION, $3.place, -1, $1); }
+	: operando asignacionTK expresion	{
+		int t; 
+		NombreDeTipoT tipoVar = consultarTipo($1);
+		if (tipoVar == $3.type) {
+			gen(ASIGNACION, $3.place, -1, $1);
+		} else if (tipoVar == REAL && $3.type == ENTERO) {
+			t = newTemp(REAL);
+			gen(INTTOREAL, $3.place, -1, t);
+			gen(ASIGNACION, t, -1, $1);
+		} else {
+			yyerror("tipos incompatibles en la asignación");
+			YYABORT;
+		}
+	}
 	;
 alternativa
 	: siTK expresion entoncesTK instrucciones listaOpciones fsiTK	{ }
