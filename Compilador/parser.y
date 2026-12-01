@@ -10,6 +10,7 @@
 %{
 	#include <stdio.h>
 	#include <stdlib.h>
+	#include <string.h>
 	#include "tablaDeSimbolos.h"
 	#include "tablaDeCuadruplas.h"
 	int yylex(void);             // La crea flex a partir de scanner.l
