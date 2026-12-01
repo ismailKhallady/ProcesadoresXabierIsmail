@@ -235,11 +235,122 @@ expresion
 		$$.verdadero = NULL;
 		$$.falso = NULL;
 	}
-	| expresion menosTK expresion	{ }
-	| expresion porTK expresion	{ }
-	| expresion divRealTK expresion	{ }
-	| expresion divTK expresion	{ }
-	| expresion modTK expresion	{ }
+	| expresion menosTK expresion	{ 
+		int t;
+		if ($1.type == ENTERO && $3.type == ENTERO) {
+			t = newTemp(ENTERO);
+			gen(RESTA_ENTERA, $1.place, $3.place, t);
+			$$.type = ENTERO;
+		} else if ($1.type == REAL && $3.type == REAL){
+			t = newTemp(REAL);
+			gen(RESTA_REAL, $1.place, $3.place, t);
+			$$.type = REAL;
+		} else if ($1.type == ENTERO && $3.type == REAL){
+			t = newTemp(REAL);
+			gen(INTTOREAL, $1.place, -1, t);
+			gen(RESTA_REAL, t, $3.place, t);
+			$$.type = REAL;
+		} else if ($1.type == REAL && $3.type == ENTERO){
+			t = newTemp(REAL);
+			gen(INTTOREAL, $3.place, -1, t);
+			gen(RESTA_REAL, $1.place, t, t);
+			$$.type = REAL;
+		} else{
+			yyerror("tipos incompatibles en la resta");
+			YYABORT;
+		}
+		$$.place = t;
+		$$.verdadero = NULL;
+		$$.falso = NULL;
+	}
+	| expresion porTK expresion	{ 
+		int t;
+		if ($1.type == ENTERO && $3.type == ENTERO) {
+			t = newTemp(ENTERO);
+			gen(MULT_ENTERA, $1.place, $3.place, t);
+			$$.type = ENTERO;
+		} else if ($1.type == REAL && $3.type == REAL){
+			t = newTemp(REAL);
+			gen(MULT_REAL, $1.place, $3.place, t);
+			$$.type = REAL;
+		} else if ($1.type == ENTERO && $3.type == REAL){
+			t = newTemp(REAL);
+			gen(INTTOREAL, $1.place, -1, t);
+			gen(MULT_REAL, t, $3.place, t);
+			$$.type = REAL;
+		} else if ($1.type == REAL && $3.type == ENTERO){
+			t = newTemp(REAL);
+			gen(INTTOREAL, $3.place, -1, t);
+			gen(MULT_REAL, $1.place, t, t);
+			$$.type = REAL;
+		} else{
+			yyerror("tipos incompatibles en la multiplicación");
+			YYABORT;
+		}
+		$$.place = t;
+		$$.verdadero = NULL;
+		$$.falso = NULL;
+	}
+	| expresion divRealTK expresion	{ 
+		int t, t1, t2;
+		if ($1.type == ENTERO && $3.type == ENTERO) {
+			t = newTemp(REAL);
+			t1 = newTemp(REAL);
+			t2 = newTemp(REAL);
+			gen(INTTOREAL, $1.place, -1, t1);
+			gen(INTTOREAL, $3.place, -1, t2);
+			gen(DIVISION_REAL, $1.place, $3.place, t);
+			$$.type = REAL;
+		} else if ($1.type == REAL && $3.type == REAL){
+			t = newTemp(REAL);
+			gen(DIVISION_REAL, $1.place, $3.place, t);
+			$$.type = REAL;
+		} else if ($1.type == ENTERO && $3.type == REAL){
+			t = newTemp(REAL);
+			gen(INTTOREAL, $1.place, -1, t);
+			gen(DIVISION_REAL, t, $3.place, t);
+			$$.type = REAL;
+		} else if ($1.type == REAL && $3.type == ENTERO){
+			t = newTemp(REAL);
+			gen(INTTOREAL, $3.place, -1, t);
+			gen(DIVISION_REAL, $1.place, t, t);
+			$$.type = REAL;
+		} else{
+			yyerror("tipos incompatibles en la divisón real");
+			YYABORT;
+		}
+		$$.place = t;
+		$$.verdadero = NULL;
+		$$.falso = NULL;
+	}
+	| expresion divTK expresion	{ 
+		int t;
+		if ($1.type == ENTERO && $3.type == ENTERO) {
+			t = newTemp(ENTERO);
+			gen(DIVISION_ENTERA, $1.place, $3.place, t);
+			$$.type = ENTERO;
+		} else{
+			yyerror("tipos incompatibles en la divisón entera");
+			YYABORT;
+		}
+		$$.place = t;
+		$$.verdadero = NULL;
+		$$.falso = NULL;
+	}
+	| expresion modTK expresion	{ 
+		int t;
+		if ($1.type == ENTERO && $3.type == ENTERO) {
+			t = newTemp(ENTERO);
+			gen(MODULO, $1.place, $3.place, t);
+			$$.type = ENTERO;
+		} else{
+			yyerror("tipos incompatibles en el módulo");
+			YYABORT;
+		}
+		$$.place = t;
+		$$.verdadero = NULL;
+		$$.falso = NULL;
+	}
 	| expresion potenciaTK expresion { }
 	| menosTK expresion %prec UNARIO	{ }
 	| masTK expresion %prec UNARIO	{ }
