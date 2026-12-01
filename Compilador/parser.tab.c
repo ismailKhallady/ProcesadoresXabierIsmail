@@ -615,17 +615,17 @@ static const yytype_int8 yytranslate[] =
 /* YYRLINE[YYN] -- Source line where rule number YYN was defined.  */
 static const yytype_int16 yyrline[] =
 {
-       0,    76,    76,    79,    82,    85,    86,    87,    90,    91,
-      92,    95,    98,    99,   100,   101,   109,   112,   115,   118,
-     119,   124,   125,   128,   129,   130,   131,   132,   133,   136,
-     137,   138,   139,   140,   143,   144,   149,   150,   153,   154,
-     155,   156,   157,   158,   161,   165,   168,   173,   180,   181,
-     182,   185,   188,   198,   199,   200,   201,   202,   203,   204,
-     205,   206,   207,   208,   209,   210,   211,   212,   213,   214,
-     217,   217,   217,   217,   217,   217,   220,   221,   222,   223,
-     231,   232,   236,   237,   238,   239,   240,   243,   246,   249,
-     250,   253,   254,   257,   260,   266,   269,   272,   275,   278,
-     279,   282,   283,   284,   287,   290,   293,   294
+       0,    81,    81,    84,    87,    90,    91,    92,    95,    96,
+      97,   100,   103,   104,   105,   106,   114,   117,   120,   123,
+     124,   129,   130,   133,   134,   135,   136,   137,   138,   141,
+     142,   143,   144,   145,   148,   149,   154,   155,   158,   159,
+     160,   161,   162,   163,   166,   170,   173,   178,   185,   186,
+     187,   190,   193,   203,   204,   205,   206,   207,   208,   209,
+     210,   211,   212,   213,   214,   215,   216,   217,   223,   224,
+     227,   227,   227,   227,   227,   227,   230,   231,   232,   233,
+     241,   242,   246,   247,   248,   249,   250,   253,   256,   259,
+     260,   263,   264,   267,   270,   276,   279,   282,   285,   288,
+     289,   292,   293,   294,   297,   300,   303,   304
 };
 #endif
 
@@ -1718,259 +1718,259 @@ yyreduce:
   switch (yyn)
     {
   case 2: /* descAlgoritmo: algoritmoTK identificadorTK puntoYComaTK cabeceraAlg bloqueAlg falgoritmoTK puntoTK  */
-#line 76 "parser.y"
+#line 81 "parser.y"
                                                                                                 { }
 #line 1724 "parser.tab.c"
     break;
 
   case 3: /* cabeceraAlg: declGlobales declAF declEntSal comentarioTK  */
-#line 79 "parser.y"
+#line 84 "parser.y"
                                                         { }
 #line 1730 "parser.tab.c"
     break;
 
   case 4: /* bloqueAlg: bloque comentarioTK  */
-#line 82 "parser.y"
+#line 87 "parser.y"
                                 { }
 #line 1736 "parser.tab.c"
     break;
 
   case 5: /* declGlobales: declaracionTipo declGlobales  */
-#line 85 "parser.y"
+#line 90 "parser.y"
                                         { }
 #line 1742 "parser.tab.c"
     break;
 
   case 6: /* declGlobales: declaracionConst declGlobales  */
-#line 86 "parser.y"
+#line 91 "parser.y"
                                         { }
 #line 1748 "parser.tab.c"
     break;
 
   case 7: /* declGlobales: %empty  */
-#line 87 "parser.y"
+#line 92 "parser.y"
                         { }
 #line 1754 "parser.tab.c"
     break;
 
   case 8: /* declAF: accionD declAF  */
-#line 90 "parser.y"
+#line 95 "parser.y"
                                 { }
 #line 1760 "parser.tab.c"
     break;
 
   case 9: /* declAF: funcionD declAF  */
-#line 91 "parser.y"
+#line 96 "parser.y"
                                 { }
 #line 1766 "parser.tab.c"
     break;
 
   case 10: /* declAF: %empty  */
-#line 92 "parser.y"
+#line 97 "parser.y"
                         { }
 #line 1772 "parser.tab.c"
     break;
 
   case 11: /* bloque: declaraciones instrucciones  */
-#line 95 "parser.y"
+#line 100 "parser.y"
                                         { }
 #line 1778 "parser.tab.c"
     break;
 
   case 12: /* declaraciones: declaracionTipo declaraciones  */
-#line 98 "parser.y"
+#line 103 "parser.y"
                                         { }
 #line 1784 "parser.tab.c"
     break;
 
   case 13: /* declaraciones: declaracionConst declaraciones  */
-#line 99 "parser.y"
+#line 104 "parser.y"
                                                 { }
 #line 1790 "parser.tab.c"
     break;
 
   case 14: /* declaraciones: declaracionVar declaraciones  */
-#line 100 "parser.y"
+#line 105 "parser.y"
                                         { }
 #line 1796 "parser.tab.c"
     break;
 
   case 15: /* declaraciones: %empty  */
-#line 101 "parser.y"
+#line 106 "parser.y"
                         { }
 #line 1802 "parser.tab.c"
     break;
 
   case 16: /* declaracionTipo: tipoTK listaDTipo ftipoTK finDecl  */
-#line 109 "parser.y"
+#line 114 "parser.y"
                                                 { }
 #line 1808 "parser.tab.c"
     break;
 
   case 17: /* declaracionConst: constTK listaDCte fconstTK finDecl  */
-#line 112 "parser.y"
+#line 117 "parser.y"
                                                 { }
 #line 1814 "parser.tab.c"
     break;
 
   case 18: /* declaracionVar: varTK listaDVar fvarTK finDecl  */
-#line 115 "parser.y"
+#line 120 "parser.y"
                                                 { }
 #line 1820 "parser.tab.c"
     break;
 
   case 19: /* finDecl: puntoYComaTK  */
-#line 118 "parser.y"
+#line 123 "parser.y"
                         { }
 #line 1826 "parser.tab.c"
     break;
 
   case 20: /* finDecl: %empty  */
-#line 119 "parser.y"
+#line 124 "parser.y"
                         { }
 #line 1832 "parser.tab.c"
     break;
 
   case 21: /* listaDTipo: identificadorTK igualTK dTipo puntoYComaTK listaDTipo  */
-#line 124 "parser.y"
+#line 129 "parser.y"
                                                                 { }
 #line 1838 "parser.tab.c"
     break;
 
   case 22: /* listaDTipo: %empty  */
-#line 125 "parser.y"
+#line 130 "parser.y"
                         { }
 #line 1844 "parser.tab.c"
     break;
 
   case 23: /* dTipo: tuplaTK listaCampos ftuplaTK  */
-#line 128 "parser.y"
+#line 133 "parser.y"
                                         { }
 #line 1850 "parser.tab.c"
     break;
 
   case 24: /* dTipo: tablaTK corchIzqTK expresion subrangoTK expresion corchDerTK deTK dTipo  */
-#line 129 "parser.y"
+#line 134 "parser.y"
                                                                                         { }
 #line 1856 "parser.tab.c"
     break;
 
   case 25: /* dTipo: identificadorTK  */
-#line 130 "parser.y"
+#line 135 "parser.y"
                                 { }
 #line 1862 "parser.tab.c"
     break;
 
   case 26: /* dTipo: expresion subrangoTK expresion  */
-#line 131 "parser.y"
+#line 136 "parser.y"
                                                 { }
 #line 1868 "parser.tab.c"
     break;
 
   case 27: /* dTipo: refTK dTipo  */
-#line 132 "parser.y"
+#line 137 "parser.y"
                         { }
 #line 1874 "parser.tab.c"
     break;
 
   case 28: /* dTipo: tipoBase  */
-#line 133 "parser.y"
+#line 138 "parser.y"
                         { (yyval.tipo) = (yyvsp[0].tipo); }
 #line 1880 "parser.tab.c"
     break;
 
   case 29: /* tipoBase: enteroTK  */
-#line 136 "parser.y"
+#line 141 "parser.y"
                         { (yyval.tipo) = ENTERO; }
 #line 1886 "parser.tab.c"
     break;
 
   case 30: /* tipoBase: booleanoTK  */
-#line 137 "parser.y"
+#line 142 "parser.y"
                         { (yyval.tipo) = BOOLEANO; }
 #line 1892 "parser.tab.c"
     break;
 
   case 31: /* tipoBase: caracterTK  */
-#line 138 "parser.y"
+#line 143 "parser.y"
                         { (yyval.tipo) = CARACTER ;}
 #line 1898 "parser.tab.c"
     break;
 
   case 32: /* tipoBase: realTK  */
-#line 139 "parser.y"
+#line 144 "parser.y"
                         { (yyval.tipo) = REAL; }
 #line 1904 "parser.tab.c"
     break;
 
   case 33: /* tipoBase: cadenaTK  */
-#line 140 "parser.y"
+#line 145 "parser.y"
                         { (yyval.tipo) = CADENA; }
 #line 1910 "parser.tab.c"
     break;
 
   case 34: /* listaCampos: identificadorTK dosPuntosTK dTipo puntoYComaTK listaCampos  */
-#line 143 "parser.y"
+#line 148 "parser.y"
                                                                         { }
 #line 1916 "parser.tab.c"
     break;
 
   case 35: /* listaCampos: %empty  */
-#line 144 "parser.y"
+#line 149 "parser.y"
                         { }
 #line 1922 "parser.tab.c"
     break;
 
   case 36: /* listaDCte: identificadorTK igualTK literal puntoYComaTK listaDCte  */
-#line 149 "parser.y"
+#line 154 "parser.y"
                                                                         { }
 #line 1928 "parser.tab.c"
     break;
 
   case 37: /* listaDCte: %empty  */
-#line 150 "parser.y"
+#line 155 "parser.y"
                         { }
 #line 1934 "parser.tab.c"
     break;
 
   case 38: /* literal: literalEnteroTK  */
-#line 153 "parser.y"
+#line 158 "parser.y"
                                 { }
 #line 1940 "parser.tab.c"
     break;
 
   case 39: /* literal: literalRealTK  */
-#line 154 "parser.y"
+#line 159 "parser.y"
                         { }
 #line 1946 "parser.tab.c"
     break;
 
   case 40: /* literal: literalCaracterTK  */
-#line 155 "parser.y"
+#line 160 "parser.y"
                                 { }
 #line 1952 "parser.tab.c"
     break;
 
   case 41: /* literal: literalCadenaTK  */
-#line 156 "parser.y"
+#line 161 "parser.y"
                                 { }
 #line 1958 "parser.tab.c"
     break;
 
   case 42: /* literal: verdaderoTK  */
-#line 157 "parser.y"
+#line 162 "parser.y"
                         { }
 #line 1964 "parser.tab.c"
     break;
 
   case 43: /* literal: falsoTK  */
-#line 158 "parser.y"
+#line 163 "parser.y"
                         { }
 #line 1970 "parser.tab.c"
     break;
 
   case 44: /* listaDVar: listaId dosPuntosTK dTipo puntoYComaTK listaDVar  */
-#line 161 "parser.y"
+#line 166 "parser.y"
                                                                 {
 															for (int i = (yyvsp[-4].ids).n - 1; i >= 0; i--)
               													insertar((yyvsp[-4].ids).nombres[i], (yyvsp[-2].tipo));
@@ -1979,13 +1979,13 @@ yyreduce:
     break;
 
   case 45: /* listaDVar: %empty  */
-#line 165 "parser.y"
+#line 170 "parser.y"
                         { }
 #line 1985 "parser.tab.c"
     break;
 
   case 46: /* listaId: identificadorTK comaTK listaId  */
-#line 168 "parser.y"
+#line 173 "parser.y"
                                                 { 
 											(yyval.ids)  = (yyvsp[0].ids);
 											(yyval.ids).nombres[(yyval.ids).n] = (yyvsp[-2].cadena);       
@@ -1995,7 +1995,7 @@ yyreduce:
     break;
 
   case 47: /* listaId: identificadorTK  */
-#line 173 "parser.y"
+#line 178 "parser.y"
                                 { 
 							(yyval.ids).n = 0;                    
 							(yyval.ids).nombres[(yyval.ids).n] = (yyvsp[0].cadena);       
@@ -2005,325 +2005,330 @@ yyreduce:
     break;
 
   case 48: /* declEntSal: declEnt  */
-#line 180 "parser.y"
+#line 185 "parser.y"
                         { }
 #line 2011 "parser.tab.c"
     break;
 
   case 49: /* declEntSal: declEnt declSal  */
-#line 181 "parser.y"
+#line 186 "parser.y"
                                 { }
 #line 2017 "parser.tab.c"
     break;
 
   case 50: /* declEntSal: declSal  */
-#line 182 "parser.y"
+#line 187 "parser.y"
                         { }
 #line 2023 "parser.tab.c"
     break;
 
   case 51: /* declEnt: entTK listaDVar  */
-#line 185 "parser.y"
+#line 190 "parser.y"
                                 { }
 #line 2029 "parser.tab.c"
     break;
 
   case 52: /* declSal: salTK listaDVar  */
-#line 188 "parser.y"
+#line 193 "parser.y"
                                 { }
 #line 2035 "parser.tab.c"
     break;
 
   case 53: /* expresion: expresion masTK expresion  */
-#line 198 "parser.y"
+#line 203 "parser.y"
                                         { }
 #line 2041 "parser.tab.c"
     break;
 
   case 54: /* expresion: expresion menosTK expresion  */
-#line 199 "parser.y"
+#line 204 "parser.y"
                                         { }
 #line 2047 "parser.tab.c"
     break;
 
   case 55: /* expresion: expresion porTK expresion  */
-#line 200 "parser.y"
+#line 205 "parser.y"
                                         { }
 #line 2053 "parser.tab.c"
     break;
 
   case 56: /* expresion: expresion divRealTK expresion  */
-#line 201 "parser.y"
+#line 206 "parser.y"
                                         { }
 #line 2059 "parser.tab.c"
     break;
 
   case 57: /* expresion: expresion divTK expresion  */
-#line 202 "parser.y"
+#line 207 "parser.y"
                                         { }
 #line 2065 "parser.tab.c"
     break;
 
   case 58: /* expresion: expresion modTK expresion  */
-#line 203 "parser.y"
+#line 208 "parser.y"
                                         { }
 #line 2071 "parser.tab.c"
     break;
 
   case 59: /* expresion: expresion potenciaTK expresion  */
-#line 204 "parser.y"
+#line 209 "parser.y"
                                          { }
 #line 2077 "parser.tab.c"
     break;
 
   case 60: /* expresion: menosTK expresion  */
-#line 205 "parser.y"
+#line 210 "parser.y"
                                                 { }
 #line 2083 "parser.tab.c"
     break;
 
   case 61: /* expresion: masTK expresion  */
-#line 206 "parser.y"
+#line 211 "parser.y"
                                         { }
 #line 2089 "parser.tab.c"
     break;
 
   case 62: /* expresion: expresion yTK expresion  */
-#line 207 "parser.y"
+#line 212 "parser.y"
                                         { }
 #line 2095 "parser.tab.c"
     break;
 
   case 63: /* expresion: expresion oTK expresion  */
-#line 208 "parser.y"
+#line 213 "parser.y"
                                         { }
 #line 2101 "parser.tab.c"
     break;
 
   case 64: /* expresion: noTK expresion  */
-#line 209 "parser.y"
+#line 214 "parser.y"
                                 { }
 #line 2107 "parser.tab.c"
     break;
 
   case 65: /* expresion: expresion oprel expresion  */
-#line 210 "parser.y"
+#line 215 "parser.y"
                                                         { }
 #line 2113 "parser.tab.c"
     break;
 
   case 66: /* expresion: parIzqTK expresion parDerTK  */
-#line 211 "parser.y"
+#line 216 "parser.y"
                                         { }
 #line 2119 "parser.tab.c"
     break;
 
   case 67: /* expresion: operando  */
-#line 212 "parser.y"
-                        { }
-#line 2125 "parser.tab.c"
+#line 217 "parser.y"
+                        { 
+			(yyval.expresion).place = (yyvsp[0].place); 
+			(yyval.expresion).type = consultarTipo((yyvsp[0].place));
+			(yyval.expresion).verdadero = NULL;
+			(yyval.expresion).falso = NULL;
+		}
+#line 2130 "parser.tab.c"
     break;
 
   case 68: /* expresion: literal  */
-#line 213 "parser.y"
+#line 223 "parser.y"
                         { }
-#line 2131 "parser.tab.c"
+#line 2136 "parser.tab.c"
     break;
 
   case 69: /* expresion: funcionLl  */
-#line 214 "parser.y"
+#line 224 "parser.y"
                         { }
-#line 2137 "parser.tab.c"
+#line 2142 "parser.tab.c"
     break;
 
   case 75: /* oprel: distintoTK  */
-#line 217 "parser.y"
+#line 227 "parser.y"
                                                                                         { }
-#line 2143 "parser.tab.c"
+#line 2148 "parser.tab.c"
     break;
 
   case 76: /* operando: identificadorTK  */
-#line 220 "parser.y"
-                                { }
-#line 2149 "parser.tab.c"
+#line 230 "parser.y"
+                                { (yyval.place) = buscar((yyvsp[0].cadena)); }
+#line 2154 "parser.tab.c"
     break;
 
   case 77: /* operando: operando puntoTK identificadorTK  */
-#line 221 "parser.y"
+#line 231 "parser.y"
                                                 { }
-#line 2155 "parser.tab.c"
+#line 2160 "parser.tab.c"
     break;
 
   case 78: /* operando: operando corchIzqTK expresion corchDerTK  */
-#line 222 "parser.y"
+#line 232 "parser.y"
                                                         { }
-#line 2161 "parser.tab.c"
+#line 2166 "parser.tab.c"
     break;
 
   case 79: /* operando: operando refTK  */
-#line 223 "parser.y"
+#line 233 "parser.y"
                                 { }
-#line 2167 "parser.tab.c"
+#line 2172 "parser.tab.c"
     break;
 
   case 82: /* instruccion: continuarTK  */
-#line 236 "parser.y"
+#line 246 "parser.y"
                         { }
-#line 2173 "parser.tab.c"
+#line 2178 "parser.tab.c"
     break;
 
   case 83: /* instruccion: asignacion  */
-#line 237 "parser.y"
+#line 247 "parser.y"
                         { }
-#line 2179 "parser.tab.c"
+#line 2184 "parser.tab.c"
     break;
 
   case 84: /* instruccion: alternativa  */
-#line 238 "parser.y"
+#line 248 "parser.y"
                         { }
-#line 2185 "parser.tab.c"
+#line 2190 "parser.tab.c"
     break;
 
   case 85: /* instruccion: iteracion  */
-#line 239 "parser.y"
+#line 249 "parser.y"
                         { }
-#line 2191 "parser.tab.c"
+#line 2196 "parser.tab.c"
     break;
 
   case 86: /* instruccion: accionLl  */
-#line 240 "parser.y"
+#line 250 "parser.y"
                         { }
-#line 2197 "parser.tab.c"
+#line 2202 "parser.tab.c"
     break;
 
   case 87: /* asignacion: operando asignacionTK expresion  */
-#line 243 "parser.y"
-                                                { }
-#line 2203 "parser.tab.c"
+#line 253 "parser.y"
+                                                { gen(ASIGNACION, (yyvsp[0].expresion).place, -1, (yyvsp[-2].place)); }
+#line 2208 "parser.tab.c"
     break;
 
   case 88: /* alternativa: siTK expresion entoncesTK instrucciones listaOpciones fsiTK  */
-#line 246 "parser.y"
+#line 256 "parser.y"
                                                                         { }
-#line 2209 "parser.tab.c"
+#line 2214 "parser.tab.c"
     break;
 
   case 89: /* listaOpciones: sinoSiTK expresion entoncesTK instrucciones listaOpciones  */
-#line 249 "parser.y"
+#line 259 "parser.y"
                                                                         { }
-#line 2215 "parser.tab.c"
+#line 2220 "parser.tab.c"
     break;
 
   case 90: /* listaOpciones: %empty  */
-#line 250 "parser.y"
+#line 260 "parser.y"
                         { }
-#line 2221 "parser.tab.c"
+#line 2226 "parser.tab.c"
     break;
 
   case 91: /* iteracion: itCotaFija  */
-#line 253 "parser.y"
+#line 263 "parser.y"
                         { }
-#line 2227 "parser.tab.c"
+#line 2232 "parser.tab.c"
     break;
 
   case 92: /* iteracion: itCotaExp  */
-#line 254 "parser.y"
+#line 264 "parser.y"
                         { }
-#line 2233 "parser.tab.c"
+#line 2238 "parser.tab.c"
     break;
 
   case 93: /* itCotaExp: mientrasTK expresion hacerTK instrucciones fmientrasTK  */
-#line 257 "parser.y"
+#line 267 "parser.y"
                                                                         { }
-#line 2239 "parser.tab.c"
+#line 2244 "parser.tab.c"
     break;
 
   case 94: /* itCotaFija: paraTK identificadorTK asignacionTK expresion hastaTK expresion hacerTK instrucciones fparaTK  */
-#line 260 "parser.y"
+#line 270 "parser.y"
                                                                                                         { }
-#line 2245 "parser.tab.c"
+#line 2250 "parser.tab.c"
     break;
 
   case 95: /* accionD: accionTK aCabecera bloque faccionTK  */
-#line 266 "parser.y"
+#line 276 "parser.y"
                                                 { }
-#line 2251 "parser.tab.c"
+#line 2256 "parser.tab.c"
     break;
 
   case 96: /* funcionD: funcionTK fCabecera bloque devTK expresion ffuncionTK  */
-#line 269 "parser.y"
+#line 279 "parser.y"
                                                                 { }
-#line 2257 "parser.tab.c"
+#line 2262 "parser.tab.c"
     break;
 
   case 97: /* aCabecera: identificadorTK parIzqTK dParForm parDerTK puntoYComaTK  */
-#line 272 "parser.y"
+#line 282 "parser.y"
                                                                         { }
-#line 2263 "parser.tab.c"
+#line 2268 "parser.tab.c"
     break;
 
   case 98: /* fCabecera: identificadorTK parIzqTK listaDVar parDerTK devTK dTipo puntoYComaTK  */
-#line 275 "parser.y"
+#line 285 "parser.y"
                                                                                 { }
-#line 2269 "parser.tab.c"
+#line 2274 "parser.tab.c"
     break;
 
   case 99: /* dParForm: dPForm puntoYComaTK dParForm  */
-#line 278 "parser.y"
+#line 288 "parser.y"
                                         { }
-#line 2275 "parser.tab.c"
+#line 2280 "parser.tab.c"
     break;
 
   case 100: /* dParForm: %empty  */
-#line 279 "parser.y"
+#line 289 "parser.y"
                         { }
-#line 2281 "parser.tab.c"
+#line 2286 "parser.tab.c"
     break;
 
   case 101: /* dPForm: entTK listaId dosPuntosTK dTipo  */
-#line 282 "parser.y"
+#line 292 "parser.y"
                                                 { }
-#line 2287 "parser.tab.c"
+#line 2292 "parser.tab.c"
     break;
 
   case 102: /* dPForm: salTK listaId dosPuntosTK dTipo  */
-#line 283 "parser.y"
+#line 293 "parser.y"
                                                 { }
-#line 2293 "parser.tab.c"
+#line 2298 "parser.tab.c"
     break;
 
   case 103: /* dPForm: esTK listaId dosPuntosTK dTipo  */
-#line 284 "parser.y"
+#line 294 "parser.y"
                                                 { }
-#line 2299 "parser.tab.c"
+#line 2304 "parser.tab.c"
     break;
 
   case 104: /* accionLl: identificadorTK parIzqTK lLl parDerTK  */
-#line 287 "parser.y"
+#line 297 "parser.y"
                                                 { }
-#line 2305 "parser.tab.c"
+#line 2310 "parser.tab.c"
     break;
 
   case 105: /* funcionLl: identificadorTK parIzqTK lLl parDerTK  */
-#line 290 "parser.y"
+#line 300 "parser.y"
                                                 { }
-#line 2311 "parser.tab.c"
+#line 2316 "parser.tab.c"
     break;
 
   case 106: /* lLl: expresion comaTK lLl  */
-#line 293 "parser.y"
+#line 303 "parser.y"
                                 { }
-#line 2317 "parser.tab.c"
+#line 2322 "parser.tab.c"
     break;
 
   case 107: /* lLl: expresion  */
-#line 294 "parser.y"
+#line 304 "parser.y"
                         { }
-#line 2323 "parser.tab.c"
+#line 2328 "parser.tab.c"
     break;
 
 
-#line 2327 "parser.tab.c"
+#line 2332 "parser.tab.c"
 
       default: break;
     }
@@ -2547,7 +2552,7 @@ yyreturnlab:
   return yyresult;
 }
 
-#line 297 "parser.y"
+#line 307 "parser.y"
 
 
 int main(int argc, char **argv){

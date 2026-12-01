@@ -26,5 +26,8 @@ typedef struct {
 int insertar(char *nombre, NombreDeTipoT tipo);
 void imprimir(void);
 int buscar(char *nombre);
+NombreDeTipoT consultarTipo(int pos);
+char *consultarNombre(int pos);
+int newTemp(NombreDeTipoT tipo);
 
 #endif

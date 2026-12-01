@@ -1,5 +1,5 @@
 
-#line 2 "lex.yy.c"
+#line 3 "lex.yy.c"
 
 #define  YY_INT_ALIGNED short int
 
@@ -640,16 +640,17 @@ char *yytext;
 	#include <string.h>
 
 	#include "tablaDeSimbolos.h"
+	#include "tablaDeCuadruplas.h"
 	#include "parser.tab.h"
 
 	void errorEnScanner(char*, char*); //prototipo necesario para compilar
 
-#line 647 "lex.yy.c"
-#line 19 "scanner.l"
+#line 649 "lex.yy.c"
+#line 20 "scanner.l"
  // PARTE 1.2: Zona de definiciones regulares
  /* PALABRAS RESERVADAS (Insensibles a mayúsculas/minúsculas) */
 /* OPERADORES */
-#line 652 "lex.yy.c"
+#line 654 "lex.yy.c"
 
 #define INITIAL 0
 
@@ -866,13 +867,13 @@ YY_DECL
 		}
 
 	{
-#line 107 "scanner.l"
+#line 108 "scanner.l"
 
 
  /* PARTE 2: REGLAS LÉXICAS */
 
  /* 1. PALABRAS RESERVADAS */
-#line 875 "lex.yy.c"
+#line 877 "lex.yy.c"
 
 	while ( /*CONSTCOND*/1 )		/* loops until end-of-file is reached */
 		{
@@ -931,208 +932,208 @@ do_action:	/* This label is used only to access EOF actions. */
 
 case 1:
 YY_RULE_SETUP
-#line 112 "scanner.l"
+#line 113 "scanner.l"
 { return accionTK; }
 	YY_BREAK
 case 2:
 YY_RULE_SETUP
-#line 113 "scanner.l"
+#line 114 "scanner.l"
 { return algoritmoTK; }
 	YY_BREAK
 case 3:
 YY_RULE_SETUP
-#line 114 "scanner.l"
+#line 115 "scanner.l"
 { return booleanoTK; }
 	YY_BREAK
 case 4:
 YY_RULE_SETUP
-#line 115 "scanner.l"
+#line 116 "scanner.l"
 { return cadenaTK; }
 	YY_BREAK
 case 5:
 YY_RULE_SETUP
-#line 116 "scanner.l"
+#line 117 "scanner.l"
 { return caracterTK; }
 	YY_BREAK
 case 6:
 YY_RULE_SETUP
-#line 117 "scanner.l"
+#line 118 "scanner.l"
 { return constTK; }
 	YY_BREAK
 case 7:
 YY_RULE_SETUP
-#line 118 "scanner.l"
+#line 119 "scanner.l"
 { return continuarTK; }
 	YY_BREAK
 case 8:
 YY_RULE_SETUP
-#line 119 "scanner.l"
+#line 120 "scanner.l"
 { return deTK; }
 	YY_BREAK
 case 9:
 YY_RULE_SETUP
-#line 120 "scanner.l"
+#line 121 "scanner.l"
 { return devTK; }
 	YY_BREAK
 case 10:
 YY_RULE_SETUP
-#line 121 "scanner.l"
+#line 122 "scanner.l"
 { return divTK; }
 	YY_BREAK
 case 11:
 YY_RULE_SETUP
-#line 122 "scanner.l"
+#line 123 "scanner.l"
 { return entTK; }
 	YY_BREAK
 case 12:
 YY_RULE_SETUP
-#line 123 "scanner.l"
+#line 124 "scanner.l"
 { return enteroTK; }
 	YY_BREAK
 case 13:
 YY_RULE_SETUP
-#line 124 "scanner.l"
+#line 125 "scanner.l"
 { return esTK; }
 	YY_BREAK
 case 14:
 YY_RULE_SETUP
-#line 125 "scanner.l"
+#line 126 "scanner.l"
 { return faccionTK; }
 	YY_BREAK
 case 15:
 YY_RULE_SETUP
-#line 126 "scanner.l"
+#line 127 "scanner.l"
 { return falgoritmoTK; }
 	YY_BREAK
 case 16:
 YY_RULE_SETUP
-#line 127 "scanner.l"
+#line 128 "scanner.l"
 { return fconstTK; }
 	YY_BREAK
 case 17:
 YY_RULE_SETUP
-#line 128 "scanner.l"
+#line 129 "scanner.l"
 { return ffuncionTK; }
 	YY_BREAK
 case 18:
 YY_RULE_SETUP
-#line 129 "scanner.l"
+#line 130 "scanner.l"
 { return fmientrasTK; }
 	YY_BREAK
 case 19:
 YY_RULE_SETUP
-#line 130 "scanner.l"
+#line 131 "scanner.l"
 { return fparaTK; }
 	YY_BREAK
 case 20:
 YY_RULE_SETUP
-#line 131 "scanner.l"
+#line 132 "scanner.l"
 { return fsiTK; }
 	YY_BREAK
 case 21:
 YY_RULE_SETUP
-#line 132 "scanner.l"
+#line 133 "scanner.l"
 { return ftipoTK; }
 	YY_BREAK
 case 22:
 YY_RULE_SETUP
-#line 133 "scanner.l"
+#line 134 "scanner.l"
 { return ftuplaTK; }
 	YY_BREAK
 case 23:
 YY_RULE_SETUP
-#line 134 "scanner.l"
+#line 135 "scanner.l"
 { return funcionTK; }
 	YY_BREAK
 case 24:
 YY_RULE_SETUP
-#line 135 "scanner.l"
+#line 136 "scanner.l"
 { return fvarTK; }
 	YY_BREAK
 case 25:
 YY_RULE_SETUP
-#line 136 "scanner.l"
+#line 137 "scanner.l"
 { return hacerTK; }
 	YY_BREAK
 case 26:
 YY_RULE_SETUP
-#line 137 "scanner.l"
+#line 138 "scanner.l"
 { return hastaTK; }
 	YY_BREAK
 case 27:
 YY_RULE_SETUP
-#line 138 "scanner.l"
+#line 139 "scanner.l"
 { return mientrasTK; }
 	YY_BREAK
 case 28:
 YY_RULE_SETUP
-#line 139 "scanner.l"
+#line 140 "scanner.l"
 { return modTK; }
 	YY_BREAK
 case 29:
 YY_RULE_SETUP
-#line 140 "scanner.l"
+#line 141 "scanner.l"
 { return noTK; }
 	YY_BREAK
 case 30:
 YY_RULE_SETUP
-#line 141 "scanner.l"
+#line 142 "scanner.l"
 { return oTK; }
 	YY_BREAK
 case 31:
 YY_RULE_SETUP
-#line 142 "scanner.l"
+#line 143 "scanner.l"
 { return paraTK; }
 	YY_BREAK
 case 32:
 YY_RULE_SETUP
-#line 143 "scanner.l"
+#line 144 "scanner.l"
 { return realTK; }
 	YY_BREAK
 case 33:
 YY_RULE_SETUP
-#line 144 "scanner.l"
+#line 145 "scanner.l"
 { return refTK; }
 	YY_BREAK
 case 34:
 YY_RULE_SETUP
-#line 145 "scanner.l"
+#line 146 "scanner.l"
 { return salTK; }
 	YY_BREAK
 case 35:
 YY_RULE_SETUP
-#line 146 "scanner.l"
+#line 147 "scanner.l"
 { return siTK; }
 	YY_BREAK
 case 36:
 YY_RULE_SETUP
-#line 147 "scanner.l"
+#line 148 "scanner.l"
 { return tablaTK; }
 	YY_BREAK
 case 37:
 YY_RULE_SETUP
-#line 148 "scanner.l"
+#line 149 "scanner.l"
 { return tipoTK; }
 	YY_BREAK
 case 38:
 YY_RULE_SETUP
-#line 149 "scanner.l"
+#line 150 "scanner.l"
 { return tuplaTK; }
 	YY_BREAK
 case 39:
 YY_RULE_SETUP
-#line 150 "scanner.l"
+#line 151 "scanner.l"
 { return varTK; }
 	YY_BREAK
 case 40:
 YY_RULE_SETUP
-#line 151 "scanner.l"
+#line 152 "scanner.l"
 { return yTK; }
 	YY_BREAK
 /* 2. LITERALES BOOLEANOS Y OTROS LITERALES */
 case 41:
 YY_RULE_SETUP
-#line 154 "scanner.l"
+#line 155 "scanner.l"
 { 
 	yylval.entero = atof(yytext);
 	return literalEnteroTK;
@@ -1140,7 +1141,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 42:
 YY_RULE_SETUP
-#line 159 "scanner.l"
+#line 160 "scanner.l"
 {
     yylval.real = atof(yytext);
     return literalRealTK;
@@ -1148,35 +1149,35 @@ YY_RULE_SETUP
 	YY_BREAK
 case 43:
 YY_RULE_SETUP
-#line 164 "scanner.l"
+#line 165 "scanner.l"
 { return verdaderoTK; }
 	YY_BREAK
 case 44:
 YY_RULE_SETUP
-#line 165 "scanner.l"
+#line 166 "scanner.l"
 { return falsoTK; }
 	YY_BREAK
 case 45:
 YY_RULE_SETUP
-#line 167 "scanner.l"
+#line 168 "scanner.l"
 { return literalCaracterTK;}
 	YY_BREAK
 case 46:
 /* rule 46 can match eol */
 YY_RULE_SETUP
-#line 169 "scanner.l"
+#line 170 "scanner.l"
 { return literalCadenaTK;}
 	YY_BREAK
 case 47:
 /* rule 47 can match eol */
 YY_RULE_SETUP
-#line 171 "scanner.l"
+#line 172 "scanner.l"
 { return comentarioTK;}
 	YY_BREAK
 /* 3. IDENTIFICADORES (Reconoce cualquier palabra que no sea reservada) */
 case 48:
 YY_RULE_SETUP
-#line 174 "scanner.l"
+#line 175 "scanner.l"
 {
 	yylval.cadena = strdup(yytext);   
 	if (yylval.cadena == NULL)
@@ -1187,137 +1188,137 @@ YY_RULE_SETUP
 /* 4. OPERADORES Y SIMBOLOS */
 case 49:
 YY_RULE_SETUP
-#line 183 "scanner.l"
+#line 184 "scanner.l"
 { return asignacionTK; }
 	YY_BREAK
 case 50:
 YY_RULE_SETUP
-#line 184 "scanner.l"
+#line 185 "scanner.l"
 { return subrangoTK; }
 	YY_BREAK
 case 51:
 YY_RULE_SETUP
-#line 185 "scanner.l"
+#line 186 "scanner.l"
 { return entoncesTK; }
 	YY_BREAK
 case 52:
 YY_RULE_SETUP
-#line 186 "scanner.l"
+#line 187 "scanner.l"
 { return sinoSiTK; }
 	YY_BREAK
 case 53:
 YY_RULE_SETUP
-#line 187 "scanner.l"
+#line 188 "scanner.l"
 { return masTK;}
 	YY_BREAK
 case 54:
 YY_RULE_SETUP
-#line 188 "scanner.l"
+#line 189 "scanner.l"
 { return menosTK; }
 	YY_BREAK
 case 55:
 YY_RULE_SETUP
-#line 189 "scanner.l"
+#line 190 "scanner.l"
 { return porTK; }
 	YY_BREAK
 case 56:
 YY_RULE_SETUP
-#line 190 "scanner.l"
+#line 191 "scanner.l"
 { return divRealTK; }
 	YY_BREAK
 case 57:
 YY_RULE_SETUP
-#line 191 "scanner.l"
+#line 192 "scanner.l"
 { return parIzqTK; }
 	YY_BREAK
 case 58:
 YY_RULE_SETUP
-#line 192 "scanner.l"
+#line 193 "scanner.l"
 { return parDerTK; }
 	YY_BREAK
 case 59:
 YY_RULE_SETUP
-#line 193 "scanner.l"
+#line 194 "scanner.l"
 { return corchIzqTK; }
 	YY_BREAK
 case 60:
 YY_RULE_SETUP
-#line 194 "scanner.l"
+#line 195 "scanner.l"
 { return corchDerTK; }
 	YY_BREAK
 case 61:
 YY_RULE_SETUP
-#line 195 "scanner.l"
+#line 196 "scanner.l"
 { return comaTK; }
 	YY_BREAK
 case 62:
 YY_RULE_SETUP
-#line 196 "scanner.l"
+#line 197 "scanner.l"
 { return puntoYComaTK; }
 	YY_BREAK
 case 63:
 YY_RULE_SETUP
-#line 197 "scanner.l"
+#line 198 "scanner.l"
 { return puntoTK; }
 	YY_BREAK
 case 64:
 YY_RULE_SETUP
-#line 198 "scanner.l"
+#line 199 "scanner.l"
 { return dosPuntosTK; }
 	YY_BREAK
 case 65:
 YY_RULE_SETUP
-#line 199 "scanner.l"
+#line 200 "scanner.l"
 { return igualTK; }
 	YY_BREAK
 case 66:
 YY_RULE_SETUP
-#line 200 "scanner.l"
+#line 201 "scanner.l"
 { return mayorTK; }
 	YY_BREAK
 case 67:
 YY_RULE_SETUP
-#line 201 "scanner.l"
+#line 202 "scanner.l"
 { return menorTK; }
 	YY_BREAK
 case 68:
 YY_RULE_SETUP
-#line 202 "scanner.l"
+#line 203 "scanner.l"
 { return menorIgualTK; }
 	YY_BREAK
 case 69:
 YY_RULE_SETUP
-#line 203 "scanner.l"
+#line 204 "scanner.l"
 { return mayorIgualTK; }
 	YY_BREAK
 case 70:
 YY_RULE_SETUP
-#line 204 "scanner.l"
+#line 205 "scanner.l"
 { return distintoTK; }
 	YY_BREAK
 case 71:
 YY_RULE_SETUP
-#line 205 "scanner.l"
+#line 206 "scanner.l"
 { return potenciaTK; }
 	YY_BREAK
 case 72:
 /* rule 72 can match eol */
 YY_RULE_SETUP
-#line 207 "scanner.l"
+#line 208 "scanner.l"
 { /* Ignorar espacios en blanco, tabuladores, retornos de carro y saltos de linea */ }
 	YY_BREAK
 case 73:
 YY_RULE_SETUP
-#line 209 "scanner.l"
+#line 210 "scanner.l"
 { //Permite que el resto de caracteres no hagan echo
 }
 	YY_BREAK
 case 74:
 YY_RULE_SETUP
-#line 212 "scanner.l"
+#line 213 "scanner.l"
 ECHO;
 	YY_BREAK
-#line 1320 "lex.yy.c"
+#line 1322 "lex.yy.c"
 case YY_STATE_EOF(INITIAL):
 	yyterminate();
 
@@ -2322,7 +2323,7 @@ void yyfree (void * ptr )
 
 #define YYTABLES_NAME "yytables"
 
-#line 212 "scanner.l"
+#line 213 "scanner.l"
 
 
  //PARTE 3: CODIGO ADICIONAL
