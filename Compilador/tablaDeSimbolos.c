@@ -4,6 +4,7 @@
 
 static Simbolo tabla[MAX_SIMBOLOS];
 static int numSimbolos = 0;
+static int numTemporales = 0;
 
 int insertar(char *nombre, NombreDeTipoT tipo) {
     int pos = buscar(nombre);
@@ -35,4 +36,19 @@ int buscar(char *nombre) {
         }
     }
     return -1; // Retorna -1 si no se encuentra el símbolo
+}
+
+NombreDeTipo consultarTipo(int pos) {
+    return tabla[pos].tipo;
+}
+
+char* consultarNombre(int pos) {
+    return tabla[pos].nombre;
+}
+
+int newTemp(NombreDeTipoT tipo) {
+    char nombre[MAX_NOMBRE];
+    numTemporales++;
+    sprintf(nombre, "t%d", numTemporales);
+
 }
