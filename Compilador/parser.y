@@ -227,7 +227,7 @@ oprel
 	: menorTK | mayorTK | igualTK | menorIgualTK | mayorIgualTK | distintoTK	{ }
 	;
 operando
-	: identificadorTK	{ $$ = buscar($1) }
+	: identificadorTK	{ $$ = buscar($1); }
 	| operando puntoTK identificadorTK	{ }
 	| operando corchIzqTK expresion corchDerTK	{ }
 	| operando refTK	{ }
@@ -250,7 +250,7 @@ instruccion
 	| accionLl	{ }
 	;
 asignacion
-	: operando asignacionTK expresion	{ gen(ASIGNACION, $3.place, -1, $1) }
+	: operando asignacionTK expresion	{ gen(ASIGNACION, $3.place, -1, $1); }
 	;
 alternativa
 	: siTK expresion entoncesTK instrucciones listaOpciones fsiTK	{ }
