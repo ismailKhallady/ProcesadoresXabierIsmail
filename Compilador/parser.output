@@ -81,284 +81,282 @@ Grammar
    55          | expresion divRealTK expresion
    56          | expresion divTK expresion
    57          | expresion modTK expresion
-   58          | expresion potenciaTK expresion
+   58          | masTK expresion
    59          | menosTK expresion
-   60          | masTK expresion
-   61          | expresion yTK expresion
-   62          | expresion oTK expresion
-   63          | noTK expresion
-   64          | expresion oprel expresion
-   65          | parIzqTK expresion parDerTK
-   66          | operando
-   67          | literal
-   68          | funcionLl
+   60          | expresion yTK expresion
+   61          | expresion oTK expresion
+   62          | noTK expresion
+   63          | expresion oprel expresion
+   64          | parIzqTK expresion parDerTK
+   65          | operando
+   66          | literal
+   67          | funcionLl
 
-   69 oprel: menorTK
-   70      | mayorTK
-   71      | igualTK
-   72      | menorIgualTK
-   73      | mayorIgualTK
-   74      | distintoTK
+   68 oprel: menorTK
+   69      | mayorTK
+   70      | igualTK
+   71      | menorIgualTK
+   72      | mayorIgualTK
+   73      | distintoTK
 
-   75 operando: identificadorTK
-   76         | operando puntoTK identificadorTK
-   77         | operando corchIzqTK expresion corchDerTK
-   78         | operando refTK
+   74 operando: identificadorTK
+   75         | operando puntoTK identificadorTK
+   76         | operando corchIzqTK expresion corchDerTK
+   77         | operando refTK
 
-   79 instrucciones: instruccion puntoYComaTK instrucciones
-   80              | instruccion
+   78 instrucciones: instruccion puntoYComaTK instrucciones
+   79              | instruccion
 
-   81 instruccion: continuarTK
-   82            | asignacion
-   83            | alternativa
-   84            | iteracion
-   85            | accionLl
+   80 instruccion: continuarTK
+   81            | asignacion
+   82            | alternativa
+   83            | iteracion
+   84            | accionLl
 
-   86 asignacion: operando asignacionTK expresion
+   85 asignacion: operando asignacionTK expresion
 
-   87 alternativa: siTK expresion entoncesTK instrucciones listaOpciones fsiTK
+   86 alternativa: siTK expresion entoncesTK instrucciones listaOpciones fsiTK
 
-   88 listaOpciones: sinoSiTK expresion entoncesTK instrucciones listaOpciones
-   89              | ε
+   87 listaOpciones: sinoSiTK expresion entoncesTK instrucciones listaOpciones
+   88              | ε
 
-   90 iteracion: itCotaFija
-   91          | itCotaExp
+   89 iteracion: itCotaFija
+   90          | itCotaExp
 
-   92 itCotaExp: mientrasTK expresion hacerTK instrucciones fmientrasTK
+   91 itCotaExp: mientrasTK expresion hacerTK instrucciones fmientrasTK
 
-   93 itCotaFija: paraTK identificadorTK asignacionTK expresion hastaTK expresion hacerTK instrucciones fparaTK
+   92 itCotaFija: paraTK identificadorTK asignacionTK expresion hastaTK expresion hacerTK instrucciones fparaTK
 
-   94 accionD: accionTK aCabecera bloque faccionTK
+   93 accionD: accionTK aCabecera bloque faccionTK
 
-   95 funcionD: funcionTK fCabecera bloque devTK expresion ffuncionTK
+   94 funcionD: funcionTK fCabecera bloque devTK expresion ffuncionTK
 
-   96 aCabecera: identificadorTK parIzqTK dParForm parDerTK puntoYComaTK
+   95 aCabecera: identificadorTK parIzqTK dParForm parDerTK puntoYComaTK
 
-   97 fCabecera: identificadorTK parIzqTK listaDVar parDerTK devTK dTipo puntoYComaTK
+   96 fCabecera: identificadorTK parIzqTK listaDVar parDerTK devTK dTipo puntoYComaTK
 
-   98 dParForm: dPForm puntoYComaTK dParForm
-   99         | ε
+   97 dParForm: dPForm puntoYComaTK dParForm
+   98         | ε
 
-  100 dPForm: entTK listaId dosPuntosTK dTipo
-  101       | salTK listaId dosPuntosTK dTipo
-  102       | esTK listaId dosPuntosTK dTipo
+   99 dPForm: entTK listaId dosPuntosTK dTipo
+  100       | salTK listaId dosPuntosTK dTipo
+  101       | esTK listaId dosPuntosTK dTipo
 
-  103 accionLl: identificadorTK parIzqTK lLl parDerTK
+  102 accionLl: identificadorTK parIzqTK lLl parDerTK
 
-  104 funcionLl: identificadorTK parIzqTK lLl parDerTK
+  103 funcionLl: identificadorTK parIzqTK lLl parDerTK
 
-  105 lLl: expresion comaTK lLl
-  106    | expresion
+  104 lLl: expresion comaTK lLl
+  105    | expresion
 
 
 Terminals, with rules where they appear
 
     $end (0) 0
     error (256)
-    accionTK (258) 94
+    accionTK (258) 93
     algoritmoTK (259) 1
     booleanoTK (260) 29
     cadenaTK (261) 32
     caracterTK (262) 30
     constTK (263) 16
-    continuarTK (264) 81
+    continuarTK (264) 80
     deTK (265) 23
-    devTK (266) 95 97
+    devTK (266) 94 96
     divTK (267) 56
-    entTK (268) 50 100
+    entTK (268) 50 99
     enteroTK (269) 28
-    esTK (270) 102
-    faccionTK (271) 94
+    esTK (270) 101
+    faccionTK (271) 93
     falgoritmoTK (272) 1
     falsoTK (273) 42
     fconstTK (274) 16
-    ffuncionTK (275) 95
-    fmientrasTK (276) 92
-    fparaTK (277) 93
-    fsiTK (278) 87
+    ffuncionTK (275) 94
+    fmientrasTK (276) 91
+    fparaTK (277) 92
+    fsiTK (278) 86
     ftipoTK (279) 15
     ftuplaTK (280) 22
-    funcionTK (281) 95
+    funcionTK (281) 94
     fvarTK (282) 17
-    hacerTK (283) 92 93
-    hastaTK (284) 93
-    mientrasTK (285) 92
+    hacerTK (283) 91 92
+    hastaTK (284) 92
+    mientrasTK (285) 91
     modTK (286) 57
-    noTK (287) 63
-    oTK (288) 62
-    paraTK (289) 93
+    noTK (287) 62
+    oTK (288) 61
+    paraTK (289) 92
     realTK (290) 31
-    refTK (291) 26 78
-    salTK (292) 51 101
-    siTK (293) 87
+    refTK (291) 26 77
+    salTK (292) 51 100
+    siTK (293) 86
     tablaTK (294) 23
     tipoTK (295) 15
     tuplaTK (296) 22
     varTK (297) 17
     verdaderoTK (298) 41
-    yTK (299) 61
+    yTK (299) 60
     comentarioTK (300) 2 3
-    identificadorTK <cadena> (301) 1 20 24 33 35 45 46 75 76 93 96 97 103 104
+    identificadorTK <cadena> (301) 1 20 24 33 35 45 46 74 75 92 95 96 102 103
     literalEnteroTK <entero> (302) 37
     literalRealTK <real> (303) 38
     literalCaracterTK <caracter> (304) 39
     literalCadenaTK <cadena> (305) 40
-    asignacionTK (306) 86 93
+    asignacionTK (306) 85 92
     subrangoTK (307) 23 25
-    entoncesTK (308) 87 88
-    sinoSiTK (309) 88
-    menorTK (310) 69
-    mayorTK (311) 70
-    igualTK (312) 20 35 71
-    menorIgualTK (313) 72
-    mayorIgualTK (314) 73
-    distintoTK (315) 74
-    masTK (316) 52 60
+    entoncesTK (308) 86 87
+    sinoSiTK (309) 87
+    menorTK (310) 68
+    mayorTK (311) 69
+    igualTK (312) 20 35 70
+    menorIgualTK (313) 71
+    mayorIgualTK (314) 72
+    distintoTK (315) 73
+    masTK (316) 52 58
     menosTK (317) 53 59
     porTK (318) 54
     divRealTK (319) 55
-    potenciaTK (320) 58
-    parIzqTK (321) 65 96 97 103 104
-    parDerTK (322) 65 96 97 103 104
-    corchIzqTK (323) 23 77
-    corchDerTK (324) 23 77
-    comaTK (325) 45 105
-    puntoYComaTK (326) 1 18 20 33 35 43 79 96 97 98
-    puntoTK (327) 1 76
-    dosPuntosTK (328) 33 43 100 101 102
-    UNARIO (329)
+    parIzqTK (320) 64 95 96 102 103
+    parDerTK (321) 64 95 96 102 103
+    corchIzqTK (322) 23 76
+    corchDerTK (323) 23 76
+    comaTK (324) 45 104
+    puntoYComaTK (325) 1 18 20 33 35 43 78 95 96 97
+    puntoTK (326) 1 75
+    dosPuntosTK (327) 33 43 99 100 101
+    UNARIO (328)
 
 
 Nonterminals, with rules where they appear
 
-    $accept (75)
+    $accept (74)
         on left: 0
-    descAlgoritmo (76)
+    descAlgoritmo (75)
         on left: 1
         on right: 0
-    cabeceraAlg (77)
+    cabeceraAlg (76)
         on left: 2
         on right: 1
-    bloqueAlg (78)
+    bloqueAlg (77)
         on left: 3
         on right: 1
-    declGlobales (79)
+    declGlobales (78)
         on left: 4 5 6
         on right: 2 4 5
-    declAF (80)
+    declAF (79)
         on left: 7 8 9
         on right: 2 7 8
-    bloque (81)
+    bloque (80)
         on left: 10
-        on right: 3 94 95
-    declaraciones (82)
+        on right: 3 93 94
+    declaraciones (81)
         on left: 11 12 13 14
         on right: 10 11 12 13
-    declaracionTipo (83)
+    declaracionTipo (82)
         on left: 15
         on right: 4 11
-    declaracionConst (84)
+    declaracionConst (83)
         on left: 16
         on right: 5 12
-    declaracionVar (85)
+    declaracionVar (84)
         on left: 17
         on right: 13
-    finDecl (86)
+    finDecl (85)
         on left: 18 19
         on right: 15 16 17
-    listaDTipo (87)
+    listaDTipo (86)
         on left: 20 21
         on right: 15 20
-    dTipo <tipo> (88)
+    dTipo <tipo> (87)
         on left: 22 23 24 25 26 27
-        on right: 20 23 26 33 43 97 100 101 102
-    tipoBase <tipo> (89)
+        on right: 20 23 26 33 43 96 99 100 101
+    tipoBase <tipo> (88)
         on left: 28 29 30 31 32
         on right: 27
-    listaCampos (90)
+    listaCampos (89)
         on left: 33 34
         on right: 22 33
-    listaDCte (91)
+    listaDCte (90)
         on left: 35 36
         on right: 16 35
-    literal <expresion> (92)
+    literal <expresion> (91)
         on left: 37 38 39 40 41 42
-        on right: 35 67
-    listaDVar (93)
+        on right: 35 66
+    listaDVar (92)
         on left: 43 44
-        on right: 17 43 50 51 97
-    listaId <ids> (94)
+        on right: 17 43 50 51 96
+    listaId <ids> (93)
         on left: 45 46
-        on right: 43 45 100 101 102
-    declEntSal (95)
+        on right: 43 45 99 100 101
+    declEntSal (94)
         on left: 47 48 49
         on right: 2
-    declEnt (96)
+    declEnt (95)
         on left: 50
         on right: 47 48
-    declSal (97)
+    declSal (96)
         on left: 51
         on right: 48 49
-    expresion <expresion> (98)
-        on left: 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68
-        on right: 23 25 52 53 54 55 56 57 58 59 60 61 62 63 64 65 77 86 87 88 92 93 95 105 106
-    oprel (99)
-        on left: 69 70 71 72 73 74
-        on right: 64
-    operando <place> (100)
-        on left: 75 76 77 78
-        on right: 66 76 77 78 86
-    instrucciones (101)
-        on left: 79 80
-        on right: 10 79 87 88 92 93
-    instruccion (102)
-        on left: 81 82 83 84 85
-        on right: 79 80
-    asignacion (103)
+    expresion <expresion> (97)
+        on left: 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67
+        on right: 23 25 52 53 54 55 56 57 58 59 60 61 62 63 64 76 85 86 87 91 92 94 104 105
+    oprel (98)
+        on left: 68 69 70 71 72 73
+        on right: 63
+    operando <place> (99)
+        on left: 74 75 76 77
+        on right: 65 75 76 77 85
+    instrucciones (100)
+        on left: 78 79
+        on right: 10 78 86 87 91 92
+    instruccion (101)
+        on left: 80 81 82 83 84
+        on right: 78 79
+    asignacion (102)
+        on left: 85
+        on right: 81
+    alternativa (103)
         on left: 86
         on right: 82
-    alternativa (104)
-        on left: 87
+    listaOpciones (104)
+        on left: 87 88
+        on right: 86 87
+    iteracion (105)
+        on left: 89 90
         on right: 83
-    listaOpciones (105)
-        on left: 88 89
-        on right: 87 88
-    iteracion (106)
-        on left: 90 91
-        on right: 84
-    itCotaExp (107)
-        on left: 92
-        on right: 91
-    itCotaFija (108)
-        on left: 93
+    itCotaExp (106)
+        on left: 91
         on right: 90
-    accionD (109)
-        on left: 94
+    itCotaFija (107)
+        on left: 92
+        on right: 89
+    accionD (108)
+        on left: 93
         on right: 7
-    funcionD (110)
-        on left: 95
+    funcionD (109)
+        on left: 94
         on right: 8
-    aCabecera (111)
+    aCabecera (110)
+        on left: 95
+        on right: 93
+    fCabecera (111)
         on left: 96
         on right: 94
-    fCabecera (112)
-        on left: 97
-        on right: 95
-    dParForm (113)
-        on left: 98 99
-        on right: 96 98
-    dPForm (114)
-        on left: 100 101 102
-        on right: 98
-    accionLl (115)
+    dParForm (112)
+        on left: 97 98
+        on right: 95 97
+    dPForm (113)
+        on left: 99 100 101
+        on right: 97
+    accionLl (114)
+        on left: 102
+        on right: 84
+    funcionLl (115)
         on left: 103
-        on right: 85
-    funcionLl (116)
-        on left: 104
-        on right: 68
-    lLl (117)
-        on left: 105 106
-        on right: 103 104 105
+        on right: 67
+    lLl (116)
+        on left: 104 105
+        on right: 102 103 104
 
 
 State 0
@@ -620,7 +618,7 @@ State 22
 
 State 23
 
-   94 accionD: accionTK • aCabecera bloque faccionTK
+   93 accionD: accionTK • aCabecera bloque faccionTK
 
     identificadorTK  shift, and go to state 56
 
@@ -629,7 +627,7 @@ State 23
 
 State 24
 
-   95 funcionD: funcionTK • fCabecera bloque devTK expresion ffuncionTK
+   94 funcionD: funcionTK • fCabecera bloque devTK expresion ffuncionTK
 
     identificadorTK  shift, and go to state 58
 
@@ -798,14 +796,14 @@ State 38
 
 State 39
 
-   81 instruccion: continuarTK •
+   80 instruccion: continuarTK •
 
-    $default  reduce using rule 81 (instruccion)
+    $default  reduce using rule 80 (instruccion)
 
 
 State 40
 
-   92 itCotaExp: mientrasTK • expresion hacerTK instrucciones fmientrasTK
+   91 itCotaExp: mientrasTK • expresion hacerTK instrucciones fmientrasTK
 
     falsoTK            shift, and go to state 67
     noTK               shift, and go to state 80
@@ -827,14 +825,14 @@ State 40
 
 State 41
 
-   93 itCotaFija: paraTK • identificadorTK asignacionTK expresion hastaTK expresion hacerTK instrucciones fparaTK
+   92 itCotaFija: paraTK • identificadorTK asignacionTK expresion hastaTK expresion hacerTK instrucciones fparaTK
 
     identificadorTK  shift, and go to state 102
 
 
 State 42
 
-   87 alternativa: siTK • expresion entoncesTK instrucciones listaOpciones fsiTK
+   86 alternativa: siTK • expresion entoncesTK instrucciones listaOpciones fsiTK
 
     falsoTK            shift, and go to state 67
     noTK               shift, and go to state 80
@@ -856,20 +854,20 @@ State 42
 
 State 43
 
-   75 operando: identificadorTK •
-  103 accionLl: identificadorTK • parIzqTK lLl parDerTK
+   74 operando: identificadorTK •
+  102 accionLl: identificadorTK • parIzqTK lLl parDerTK
 
     parIzqTK  shift, and go to state 104
 
-    $default  reduce using rule 75 (operando)
+    $default  reduce using rule 74 (operando)
 
 
 State 44
 
-   76 operando: operando • puntoTK identificadorTK
-   77         | operando • corchIzqTK expresion corchDerTK
-   78         | operando • refTK
-   86 asignacion: operando • asignacionTK expresion
+   75 operando: operando • puntoTK identificadorTK
+   76         | operando • corchIzqTK expresion corchDerTK
+   77         | operando • refTK
+   85 asignacion: operando • asignacionTK expresion
 
     refTK         shift, and go to state 105
     asignacionTK  shift, and go to state 106
@@ -886,54 +884,54 @@ State 45
 
 State 46
 
-   79 instrucciones: instruccion • puntoYComaTK instrucciones
-   80              | instruccion •
+   78 instrucciones: instruccion • puntoYComaTK instrucciones
+   79              | instruccion •
 
     puntoYComaTK  shift, and go to state 109
 
-    $default  reduce using rule 80 (instrucciones)
+    $default  reduce using rule 79 (instrucciones)
 
 
 State 47
 
-   82 instruccion: asignacion •
+   81 instruccion: asignacion •
 
-    $default  reduce using rule 82 (instruccion)
+    $default  reduce using rule 81 (instruccion)
 
 
 State 48
 
-   83 instruccion: alternativa •
+   82 instruccion: alternativa •
 
-    $default  reduce using rule 83 (instruccion)
+    $default  reduce using rule 82 (instruccion)
 
 
 State 49
 
-   84 instruccion: iteracion •
+   83 instruccion: iteracion •
 
-    $default  reduce using rule 84 (instruccion)
+    $default  reduce using rule 83 (instruccion)
 
 
 State 50
 
-   91 iteracion: itCotaExp •
-
-    $default  reduce using rule 91 (iteracion)
-
-
-State 51
-
-   90 iteracion: itCotaFija •
+   90 iteracion: itCotaExp •
 
     $default  reduce using rule 90 (iteracion)
 
 
+State 51
+
+   89 iteracion: itCotaFija •
+
+    $default  reduce using rule 89 (iteracion)
+
+
 State 52
 
-   85 instruccion: accionLl •
+   84 instruccion: accionLl •
 
-    $default  reduce using rule 85 (instruccion)
+    $default  reduce using rule 84 (instruccion)
 
 
 State 53
@@ -959,14 +957,14 @@ State 55
 
 State 56
 
-   96 aCabecera: identificadorTK • parIzqTK dParForm parDerTK puntoYComaTK
+   95 aCabecera: identificadorTK • parIzqTK dParForm parDerTK puntoYComaTK
 
     parIzqTK  shift, and go to state 110
 
 
 State 57
 
-   94 accionD: accionTK aCabecera • bloque faccionTK
+   93 accionD: accionTK aCabecera • bloque faccionTK
 
     constTK  shift, and go to state 6
     tipoTK   shift, and go to state 7
@@ -983,14 +981,14 @@ State 57
 
 State 58
 
-   97 fCabecera: identificadorTK • parIzqTK listaDVar parDerTK devTK dTipo puntoYComaTK
+   96 fCabecera: identificadorTK • parIzqTK listaDVar parDerTK devTK dTipo puntoYComaTK
 
     parIzqTK  shift, and go to state 112
 
 
 State 59
 
-   95 funcionD: funcionTK fCabecera • bloque devTK expresion ffuncionTK
+   94 funcionD: funcionTK fCabecera • bloque devTK expresion ffuncionTK
 
     constTK  shift, and go to state 6
     tipoTK   shift, and go to state 7
@@ -1162,7 +1160,7 @@ State 79
 
 State 80
 
-   63 expresion: noTK • expresion
+   62 expresion: noTK • expresion
 
     falsoTK            shift, and go to state 67
     noTK               shift, and go to state 80
@@ -1242,18 +1240,18 @@ State 84
 State 85
 
    24 dTipo: identificadorTK •
-   75 operando: identificadorTK •
-  104 funcionLl: identificadorTK • parIzqTK lLl parDerTK
+   74 operando: identificadorTK •
+  103 funcionLl: identificadorTK • parIzqTK lLl parDerTK
 
     parIzqTK  shift, and go to state 124
 
     puntoYComaTK  reduce using rule 24 (dTipo)
-    $default      reduce using rule 75 (operando)
+    $default      reduce using rule 74 (operando)
 
 
 State 86
 
-   60 expresion: masTK • expresion
+   58 expresion: masTK • expresion
 
     falsoTK            shift, and go to state 67
     noTK               shift, and go to state 80
@@ -1297,7 +1295,7 @@ State 87
 
 State 88
 
-   65 expresion: parIzqTK • expresion parDerTK
+   64 expresion: parIzqTK • expresion parDerTK
 
     falsoTK            shift, and go to state 67
     noTK               shift, and go to state 80
@@ -1333,9 +1331,9 @@ State 90
 
 State 91
 
-   67 expresion: literal •
+   66 expresion: literal •
 
-    $default  reduce using rule 67 (expresion)
+    $default  reduce using rule 66 (expresion)
 
 
 State 92
@@ -1347,10 +1345,9 @@ State 92
    55          | expresion • divRealTK expresion
    56          | expresion • divTK expresion
    57          | expresion • modTK expresion
-   58          | expresion • potenciaTK expresion
-   61          | expresion • yTK expresion
-   62          | expresion • oTK expresion
-   64          | expresion • oprel expresion
+   60          | expresion • yTK expresion
+   61          | expresion • oTK expresion
+   63          | expresion • oprel expresion
 
     divTK         shift, and go to state 129
     modTK         shift, and go to state 130
@@ -1367,30 +1364,29 @@ State 92
     menosTK       shift, and go to state 141
     porTK         shift, and go to state 142
     divRealTK     shift, and go to state 143
-    potenciaTK    shift, and go to state 144
 
-    oprel  go to state 145
+    oprel  go to state 144
 
 
 State 93
 
-   66 expresion: operando •
-   76 operando: operando • puntoTK identificadorTK
-   77         | operando • corchIzqTK expresion corchDerTK
-   78         | operando • refTK
+   65 expresion: operando •
+   75 operando: operando • puntoTK identificadorTK
+   76         | operando • corchIzqTK expresion corchDerTK
+   77         | operando • refTK
 
     refTK       shift, and go to state 105
     corchIzqTK  shift, and go to state 107
     puntoTK     shift, and go to state 108
 
-    $default  reduce using rule 66 (expresion)
+    $default  reduce using rule 65 (expresion)
 
 
 State 94
 
-   68 expresion: funcionLl •
+   67 expresion: funcionLl •
 
-    $default  reduce using rule 68 (expresion)
+    $default  reduce using rule 67 (expresion)
 
 
 State 95
@@ -1406,7 +1402,7 @@ State 96
 
     identificadorTK  shift, and go to state 34
 
-    listaId  go to state 146
+    listaId  go to state 145
 
 
 State 97
@@ -1417,7 +1413,7 @@ State 97
 
     $default  reduce using rule 19 (finDecl)
 
-    finDecl  go to state 147
+    finDecl  go to state 146
 
 
 State 98
@@ -1444,7 +1440,7 @@ State 98
     menosTK            shift, and go to state 87
     parIzqTK           shift, and go to state 88
 
-    dTipo      go to state 148
+    dTipo      go to state 147
     tipoBase   go to state 90
     literal    go to state 91
     expresion  go to state 92
@@ -1461,12 +1457,12 @@ State 99
 
 State 100
 
-   75 operando: identificadorTK •
-  104 funcionLl: identificadorTK • parIzqTK lLl parDerTK
+   74 operando: identificadorTK •
+  103 funcionLl: identificadorTK • parIzqTK lLl parDerTK
 
     parIzqTK  shift, and go to state 124
 
-    $default  reduce using rule 75 (operando)
+    $default  reduce using rule 74 (operando)
 
 
 State 101
@@ -1477,14 +1473,13 @@ State 101
    55          | expresion • divRealTK expresion
    56          | expresion • divTK expresion
    57          | expresion • modTK expresion
-   58          | expresion • potenciaTK expresion
-   61          | expresion • yTK expresion
-   62          | expresion • oTK expresion
-   64          | expresion • oprel expresion
-   92 itCotaExp: mientrasTK expresion • hacerTK instrucciones fmientrasTK
+   60          | expresion • yTK expresion
+   61          | expresion • oTK expresion
+   63          | expresion • oprel expresion
+   91 itCotaExp: mientrasTK expresion • hacerTK instrucciones fmientrasTK
 
     divTK         shift, and go to state 129
-    hacerTK       shift, and go to state 149
+    hacerTK       shift, and go to state 148
     modTK         shift, and go to state 130
     oTK           shift, and go to state 131
     yTK           shift, and go to state 132
@@ -1498,16 +1493,15 @@ State 101
     menosTK       shift, and go to state 141
     porTK         shift, and go to state 142
     divRealTK     shift, and go to state 143
-    potenciaTK    shift, and go to state 144
 
-    oprel  go to state 145
+    oprel  go to state 144
 
 
 State 102
 
-   93 itCotaFija: paraTK identificadorTK • asignacionTK expresion hastaTK expresion hacerTK instrucciones fparaTK
+   92 itCotaFija: paraTK identificadorTK • asignacionTK expresion hastaTK expresion hacerTK instrucciones fparaTK
 
-    asignacionTK  shift, and go to state 150
+    asignacionTK  shift, and go to state 149
 
 
 State 103
@@ -1518,17 +1512,16 @@ State 103
    55          | expresion • divRealTK expresion
    56          | expresion • divTK expresion
    57          | expresion • modTK expresion
-   58          | expresion • potenciaTK expresion
-   61          | expresion • yTK expresion
-   62          | expresion • oTK expresion
-   64          | expresion • oprel expresion
-   87 alternativa: siTK expresion • entoncesTK instrucciones listaOpciones fsiTK
+   60          | expresion • yTK expresion
+   61          | expresion • oTK expresion
+   63          | expresion • oprel expresion
+   86 alternativa: siTK expresion • entoncesTK instrucciones listaOpciones fsiTK
 
     divTK         shift, and go to state 129
     modTK         shift, and go to state 130
     oTK           shift, and go to state 131
     yTK           shift, and go to state 132
-    entoncesTK    shift, and go to state 151
+    entoncesTK    shift, and go to state 150
     menorTK       shift, and go to state 134
     mayorTK       shift, and go to state 135
     igualTK       shift, and go to state 136
@@ -1539,14 +1532,13 @@ State 103
     menosTK       shift, and go to state 141
     porTK         shift, and go to state 142
     divRealTK     shift, and go to state 143
-    potenciaTK    shift, and go to state 144
 
-    oprel  go to state 145
+    oprel  go to state 144
 
 
 State 104
 
-  103 accionLl: identificadorTK parIzqTK • lLl parDerTK
+  102 accionLl: identificadorTK parIzqTK • lLl parDerTK
 
     falsoTK            shift, and go to state 67
     noTK               shift, and go to state 80
@@ -1561,22 +1553,44 @@ State 104
     parIzqTK           shift, and go to state 88
 
     literal    go to state 91
-    expresion  go to state 152
+    expresion  go to state 151
     operando   go to state 93
     funcionLl  go to state 94
-    lLl        go to state 153
+    lLl        go to state 152
 
 
 State 105
 
-   78 operando: operando refTK •
+   77 operando: operando refTK •
 
-    $default  reduce using rule 78 (operando)
+    $default  reduce using rule 77 (operando)
 
 
 State 106
 
-   86 asignacion: operando asignacionTK • expresion
+   85 asignacion: operando asignacionTK • expresion
+
+    falsoTK            shift, and go to state 67
+    noTK               shift, and go to state 80
+    verdaderoTK        shift, and go to state 68
+    identificadorTK    shift, and go to state 100
+    literalEnteroTK    shift, and go to state 69
+    literalRealTK      shift, and go to state 70
+    literalCaracterTK  shift, and go to state 71
+    literalCadenaTK    shift, and go to state 72
+    masTK              shift, and go to state 86
+    menosTK            shift, and go to state 87
+    parIzqTK           shift, and go to state 88
+
+    literal    go to state 91
+    expresion  go to state 153
+    operando   go to state 93
+    funcionLl  go to state 94
+
+
+State 107
+
+   76 operando: operando corchIzqTK • expresion corchDerTK
 
     falsoTK            shift, and go to state 67
     noTK               shift, and go to state 80
@@ -1596,38 +1610,16 @@ State 106
     funcionLl  go to state 94
 
 
-State 107
-
-   77 operando: operando corchIzqTK • expresion corchDerTK
-
-    falsoTK            shift, and go to state 67
-    noTK               shift, and go to state 80
-    verdaderoTK        shift, and go to state 68
-    identificadorTK    shift, and go to state 100
-    literalEnteroTK    shift, and go to state 69
-    literalRealTK      shift, and go to state 70
-    literalCaracterTK  shift, and go to state 71
-    literalCadenaTK    shift, and go to state 72
-    masTK              shift, and go to state 86
-    menosTK            shift, and go to state 87
-    parIzqTK           shift, and go to state 88
-
-    literal    go to state 91
-    expresion  go to state 155
-    operando   go to state 93
-    funcionLl  go to state 94
-
-
 State 108
 
-   76 operando: operando puntoTK • identificadorTK
+   75 operando: operando puntoTK • identificadorTK
 
-    identificadorTK  shift, and go to state 156
+    identificadorTK  shift, and go to state 155
 
 
 State 109
 
-   79 instrucciones: instruccion puntoYComaTK • instrucciones
+   78 instrucciones: instruccion puntoYComaTK • instrucciones
 
     continuarTK      shift, and go to state 39
     mientrasTK       shift, and go to state 40
@@ -1636,7 +1628,7 @@ State 109
     identificadorTK  shift, and go to state 43
 
     operando       go to state 44
-    instrucciones  go to state 157
+    instrucciones  go to state 156
     instruccion    go to state 46
     asignacion     go to state 47
     alternativa    go to state 48
@@ -1648,42 +1640,42 @@ State 109
 
 State 110
 
-   96 aCabecera: identificadorTK parIzqTK • dParForm parDerTK puntoYComaTK
+   95 aCabecera: identificadorTK parIzqTK • dParForm parDerTK puntoYComaTK
 
-    entTK  shift, and go to state 158
-    esTK   shift, and go to state 159
-    salTK  shift, and go to state 160
+    entTK  shift, and go to state 157
+    esTK   shift, and go to state 158
+    salTK  shift, and go to state 159
 
-    $default  reduce using rule 99 (dParForm)
+    $default  reduce using rule 98 (dParForm)
 
-    dParForm  go to state 161
-    dPForm    go to state 162
+    dParForm  go to state 160
+    dPForm    go to state 161
 
 
 State 111
 
-   94 accionD: accionTK aCabecera bloque • faccionTK
+   93 accionD: accionTK aCabecera bloque • faccionTK
 
-    faccionTK  shift, and go to state 163
+    faccionTK  shift, and go to state 162
 
 
 State 112
 
-   97 fCabecera: identificadorTK parIzqTK • listaDVar parDerTK devTK dTipo puntoYComaTK
+   96 fCabecera: identificadorTK parIzqTK • listaDVar parDerTK devTK dTipo puntoYComaTK
 
     identificadorTK  shift, and go to state 34
 
     $default  reduce using rule 44 (listaDVar)
 
-    listaDVar  go to state 164
+    listaDVar  go to state 163
     listaId    go to state 36
 
 
 State 113
 
-   95 funcionD: funcionTK fCabecera bloque • devTK expresion ffuncionTK
+   94 funcionD: funcionTK fCabecera bloque • devTK expresion ffuncionTK
 
-    devTK  shift, and go to state 165
+    devTK  shift, and go to state 164
 
 
 State 114
@@ -1722,7 +1714,7 @@ State 118
 
     $default  reduce using rule 36 (listaDCte)
 
-    listaDCte  go to state 166
+    listaDCte  go to state 165
 
 
 State 119
@@ -1733,11 +1725,10 @@ State 119
    55          | expresion • divRealTK expresion
    56          | expresion • divTK expresion
    57          | expresion • modTK expresion
-   58          | expresion • potenciaTK expresion
-   61          | expresion • yTK expresion
-   62          | expresion • oTK expresion
-   63          | noTK expresion •
-   64          | expresion • oprel expresion
+   60          | expresion • yTK expresion
+   61          | expresion • oTK expresion
+   62          | noTK expresion •
+   63          | expresion • oprel expresion
 
     divTK         shift, and go to state 129
     modTK         shift, and go to state 130
@@ -1751,11 +1742,10 @@ State 119
     menosTK       shift, and go to state 141
     porTK         shift, and go to state 142
     divRealTK     shift, and go to state 143
-    potenciaTK    shift, and go to state 144
 
-    $default  reduce using rule 63 (expresion)
+    $default  reduce using rule 62 (expresion)
 
-    oprel  go to state 145
+    oprel  go to state 144
 
 
 State 120
@@ -1782,7 +1772,7 @@ State 121
     parIzqTK           shift, and go to state 88
 
     literal    go to state 91
-    expresion  go to state 167
+    expresion  go to state 166
     operando   go to state 93
     funcionLl  go to state 94
 
@@ -1791,19 +1781,19 @@ State 122
 
    33 listaCampos: identificadorTK • dosPuntosTK dTipo puntoYComaTK listaCampos
 
-    dosPuntosTK  shift, and go to state 168
+    dosPuntosTK  shift, and go to state 167
 
 
 State 123
 
    22 dTipo: tuplaTK listaCampos • ftuplaTK
 
-    ftuplaTK  shift, and go to state 169
+    ftuplaTK  shift, and go to state 168
 
 
 State 124
 
-  104 funcionLl: identificadorTK parIzqTK • lLl parDerTK
+  103 funcionLl: identificadorTK parIzqTK • lLl parDerTK
 
     falsoTK            shift, and go to state 67
     noTK               shift, and go to state 80
@@ -1818,10 +1808,10 @@ State 124
     parIzqTK           shift, and go to state 88
 
     literal    go to state 91
-    expresion  go to state 152
+    expresion  go to state 151
     operando   go to state 93
     funcionLl  go to state 94
-    lLl        go to state 170
+    lLl        go to state 169
 
 
 State 125
@@ -1832,15 +1822,14 @@ State 125
    55          | expresion • divRealTK expresion
    56          | expresion • divTK expresion
    57          | expresion • modTK expresion
-   58          | expresion • potenciaTK expresion
-   60          | masTK expresion •
-   61          | expresion • yTK expresion
-   62          | expresion • oTK expresion
-   64          | expresion • oprel expresion
+   58          | masTK expresion •
+   60          | expresion • yTK expresion
+   61          | expresion • oTK expresion
+   63          | expresion • oprel expresion
 
-    $default  reduce using rule 60 (expresion)
+    $default  reduce using rule 58 (expresion)
 
-    oprel  go to state 145
+    oprel  go to state 144
 
 
 State 126
@@ -1851,15 +1840,14 @@ State 126
    55          | expresion • divRealTK expresion
    56          | expresion • divTK expresion
    57          | expresion • modTK expresion
-   58          | expresion • potenciaTK expresion
    59          | menosTK expresion •
-   61          | expresion • yTK expresion
-   62          | expresion • oTK expresion
-   64          | expresion • oprel expresion
+   60          | expresion • yTK expresion
+   61          | expresion • oTK expresion
+   63          | expresion • oprel expresion
 
     $default  reduce using rule 59 (expresion)
 
-    oprel  go to state 145
+    oprel  go to state 144
 
 
 State 127
@@ -1870,11 +1858,10 @@ State 127
    55          | expresion • divRealTK expresion
    56          | expresion • divTK expresion
    57          | expresion • modTK expresion
-   58          | expresion • potenciaTK expresion
-   61          | expresion • yTK expresion
-   62          | expresion • oTK expresion
-   64          | expresion • oprel expresion
-   65          | parIzqTK expresion • parDerTK
+   60          | expresion • yTK expresion
+   61          | expresion • oTK expresion
+   63          | expresion • oprel expresion
+   64          | parIzqTK expresion • parDerTK
 
     divTK         shift, and go to state 129
     modTK         shift, and go to state 130
@@ -1890,10 +1877,9 @@ State 127
     menosTK       shift, and go to state 141
     porTK         shift, and go to state 142
     divRealTK     shift, and go to state 143
-    potenciaTK    shift, and go to state 144
-    parDerTK      shift, and go to state 171
+    parDerTK      shift, and go to state 170
 
-    oprel  go to state 145
+    oprel  go to state 144
 
 
 State 128
@@ -1904,7 +1890,7 @@ State 128
 
     $default  reduce using rule 21 (listaDTipo)
 
-    listaDTipo  go to state 172
+    listaDTipo  go to state 171
 
 
 State 129
@@ -1924,7 +1910,7 @@ State 129
     parIzqTK           shift, and go to state 88
 
     literal    go to state 91
-    expresion  go to state 173
+    expresion  go to state 172
     operando   go to state 93
     funcionLl  go to state 94
 
@@ -1946,14 +1932,36 @@ State 130
     parIzqTK           shift, and go to state 88
 
     literal    go to state 91
-    expresion  go to state 174
+    expresion  go to state 173
     operando   go to state 93
     funcionLl  go to state 94
 
 
 State 131
 
-   62 expresion: expresion oTK • expresion
+   61 expresion: expresion oTK • expresion
+
+    falsoTK            shift, and go to state 67
+    noTK               shift, and go to state 80
+    verdaderoTK        shift, and go to state 68
+    identificadorTK    shift, and go to state 100
+    literalEnteroTK    shift, and go to state 69
+    literalRealTK      shift, and go to state 70
+    literalCaracterTK  shift, and go to state 71
+    literalCadenaTK    shift, and go to state 72
+    masTK              shift, and go to state 86
+    menosTK            shift, and go to state 87
+    parIzqTK           shift, and go to state 88
+
+    literal    go to state 91
+    expresion  go to state 174
+    operando   go to state 93
+    funcionLl  go to state 94
+
+
+State 132
+
+   60 expresion: expresion yTK • expresion
 
     falsoTK            shift, and go to state 67
     noTK               shift, and go to state 80
@@ -1969,28 +1977,6 @@ State 131
 
     literal    go to state 91
     expresion  go to state 175
-    operando   go to state 93
-    funcionLl  go to state 94
-
-
-State 132
-
-   61 expresion: expresion yTK • expresion
-
-    falsoTK            shift, and go to state 67
-    noTK               shift, and go to state 80
-    verdaderoTK        shift, and go to state 68
-    identificadorTK    shift, and go to state 100
-    literalEnteroTK    shift, and go to state 69
-    literalRealTK      shift, and go to state 70
-    literalCaracterTK  shift, and go to state 71
-    literalCadenaTK    shift, and go to state 72
-    masTK              shift, and go to state 86
-    menosTK            shift, and go to state 87
-    parIzqTK           shift, and go to state 88
-
-    literal    go to state 91
-    expresion  go to state 176
     operando   go to state 93
     funcionLl  go to state 94
 
@@ -2012,51 +1998,51 @@ State 133
     parIzqTK           shift, and go to state 88
 
     literal    go to state 91
-    expresion  go to state 177
+    expresion  go to state 176
     operando   go to state 93
     funcionLl  go to state 94
 
 
 State 134
 
-   69 oprel: menorTK •
+   68 oprel: menorTK •
 
-    $default  reduce using rule 69 (oprel)
+    $default  reduce using rule 68 (oprel)
 
 
 State 135
 
-   70 oprel: mayorTK •
+   69 oprel: mayorTK •
 
-    $default  reduce using rule 70 (oprel)
+    $default  reduce using rule 69 (oprel)
 
 
 State 136
 
-   71 oprel: igualTK •
+   70 oprel: igualTK •
 
-    $default  reduce using rule 71 (oprel)
+    $default  reduce using rule 70 (oprel)
 
 
 State 137
 
-   72 oprel: menorIgualTK •
+   71 oprel: menorIgualTK •
 
-    $default  reduce using rule 72 (oprel)
+    $default  reduce using rule 71 (oprel)
 
 
 State 138
 
-   73 oprel: mayorIgualTK •
+   72 oprel: mayorIgualTK •
 
-    $default  reduce using rule 73 (oprel)
+    $default  reduce using rule 72 (oprel)
 
 
 State 139
 
-   74 oprel: distintoTK •
+   73 oprel: distintoTK •
 
-    $default  reduce using rule 74 (oprel)
+    $default  reduce using rule 73 (oprel)
 
 
 State 140
@@ -2076,7 +2062,7 @@ State 140
     parIzqTK           shift, and go to state 88
 
     literal    go to state 91
-    expresion  go to state 178
+    expresion  go to state 177
     operando   go to state 93
     funcionLl  go to state 94
 
@@ -2098,7 +2084,7 @@ State 141
     parIzqTK           shift, and go to state 88
 
     literal    go to state 91
-    expresion  go to state 179
+    expresion  go to state 178
     operando   go to state 93
     funcionLl  go to state 94
 
@@ -2120,7 +2106,7 @@ State 142
     parIzqTK           shift, and go to state 88
 
     literal    go to state 91
-    expresion  go to state 180
+    expresion  go to state 179
     operando   go to state 93
     funcionLl  go to state 94
 
@@ -2142,14 +2128,14 @@ State 143
     parIzqTK           shift, and go to state 88
 
     literal    go to state 91
-    expresion  go to state 181
+    expresion  go to state 180
     operando   go to state 93
     funcionLl  go to state 94
 
 
 State 144
 
-   58 expresion: expresion potenciaTK • expresion
+   63 expresion: expresion oprel • expresion
 
     falsoTK            shift, and go to state 67
     noTK               shift, and go to state 80
@@ -2164,14 +2150,56 @@ State 144
     parIzqTK           shift, and go to state 88
 
     literal    go to state 91
-    expresion  go to state 182
+    expresion  go to state 181
     operando   go to state 93
     funcionLl  go to state 94
 
 
 State 145
 
-   64 expresion: expresion oprel • expresion
+   45 listaId: identificadorTK comaTK listaId •
+
+    $default  reduce using rule 45 (listaId)
+
+
+State 146
+
+   17 declaracionVar: varTK listaDVar fvarTK finDecl •
+
+    $default  reduce using rule 17 (declaracionVar)
+
+
+State 147
+
+   43 listaDVar: listaId dosPuntosTK dTipo • puntoYComaTK listaDVar
+
+    puntoYComaTK  shift, and go to state 182
+
+
+State 148
+
+   91 itCotaExp: mientrasTK expresion hacerTK • instrucciones fmientrasTK
+
+    continuarTK      shift, and go to state 39
+    mientrasTK       shift, and go to state 40
+    paraTK           shift, and go to state 41
+    siTK             shift, and go to state 42
+    identificadorTK  shift, and go to state 43
+
+    operando       go to state 44
+    instrucciones  go to state 183
+    instruccion    go to state 46
+    asignacion     go to state 47
+    alternativa    go to state 48
+    iteracion      go to state 49
+    itCotaExp      go to state 50
+    itCotaFija     go to state 51
+    accionLl       go to state 52
+
+
+State 149
+
+   92 itCotaFija: paraTK identificadorTK asignacionTK • expresion hastaTK expresion hacerTK instrucciones fparaTK
 
     falsoTK            shift, and go to state 67
     noTK               shift, and go to state 80
@@ -2186,35 +2214,14 @@ State 145
     parIzqTK           shift, and go to state 88
 
     literal    go to state 91
-    expresion  go to state 183
+    expresion  go to state 184
     operando   go to state 93
     funcionLl  go to state 94
 
 
-State 146
+State 150
 
-   45 listaId: identificadorTK comaTK listaId •
-
-    $default  reduce using rule 45 (listaId)
-
-
-State 147
-
-   17 declaracionVar: varTK listaDVar fvarTK finDecl •
-
-    $default  reduce using rule 17 (declaracionVar)
-
-
-State 148
-
-   43 listaDVar: listaId dosPuntosTK dTipo • puntoYComaTK listaDVar
-
-    puntoYComaTK  shift, and go to state 184
-
-
-State 149
-
-   92 itCotaExp: mientrasTK expresion hacerTK • instrucciones fmientrasTK
+   86 alternativa: siTK expresion entoncesTK • instrucciones listaOpciones fsiTK
 
     continuarTK      shift, and go to state 39
     mientrasTK       shift, and go to state 40
@@ -2233,50 +2240,7 @@ State 149
     accionLl       go to state 52
 
 
-State 150
-
-   93 itCotaFija: paraTK identificadorTK asignacionTK • expresion hastaTK expresion hacerTK instrucciones fparaTK
-
-    falsoTK            shift, and go to state 67
-    noTK               shift, and go to state 80
-    verdaderoTK        shift, and go to state 68
-    identificadorTK    shift, and go to state 100
-    literalEnteroTK    shift, and go to state 69
-    literalRealTK      shift, and go to state 70
-    literalCaracterTK  shift, and go to state 71
-    literalCadenaTK    shift, and go to state 72
-    masTK              shift, and go to state 86
-    menosTK            shift, and go to state 87
-    parIzqTK           shift, and go to state 88
-
-    literal    go to state 91
-    expresion  go to state 186
-    operando   go to state 93
-    funcionLl  go to state 94
-
-
 State 151
-
-   87 alternativa: siTK expresion entoncesTK • instrucciones listaOpciones fsiTK
-
-    continuarTK      shift, and go to state 39
-    mientrasTK       shift, and go to state 40
-    paraTK           shift, and go to state 41
-    siTK             shift, and go to state 42
-    identificadorTK  shift, and go to state 43
-
-    operando       go to state 44
-    instrucciones  go to state 187
-    instruccion    go to state 46
-    asignacion     go to state 47
-    alternativa    go to state 48
-    iteracion      go to state 49
-    itCotaExp      go to state 50
-    itCotaFija     go to state 51
-    accionLl       go to state 52
-
-
-State 152
 
    52 expresion: expresion • masTK expresion
    53          | expresion • menosTK expresion
@@ -2284,12 +2248,11 @@ State 152
    55          | expresion • divRealTK expresion
    56          | expresion • divTK expresion
    57          | expresion • modTK expresion
-   58          | expresion • potenciaTK expresion
-   61          | expresion • yTK expresion
-   62          | expresion • oTK expresion
-   64          | expresion • oprel expresion
-  105 lLl: expresion • comaTK lLl
-  106    | expresion •
+   60          | expresion • yTK expresion
+   61          | expresion • oTK expresion
+   63          | expresion • oprel expresion
+  104 lLl: expresion • comaTK lLl
+  105    | expresion •
 
     divTK         shift, and go to state 129
     modTK         shift, and go to state 130
@@ -2305,19 +2268,51 @@ State 152
     menosTK       shift, and go to state 141
     porTK         shift, and go to state 142
     divRealTK     shift, and go to state 143
-    potenciaTK    shift, and go to state 144
-    comaTK        shift, and go to state 188
+    comaTK        shift, and go to state 186
 
-    $default  reduce using rule 106 (lLl)
+    $default  reduce using rule 105 (lLl)
 
-    oprel  go to state 145
+    oprel  go to state 144
+
+
+State 152
+
+  102 accionLl: identificadorTK parIzqTK lLl • parDerTK
+
+    parDerTK  shift, and go to state 187
 
 
 State 153
 
-  103 accionLl: identificadorTK parIzqTK lLl • parDerTK
+   52 expresion: expresion • masTK expresion
+   53          | expresion • menosTK expresion
+   54          | expresion • porTK expresion
+   55          | expresion • divRealTK expresion
+   56          | expresion • divTK expresion
+   57          | expresion • modTK expresion
+   60          | expresion • yTK expresion
+   61          | expresion • oTK expresion
+   63          | expresion • oprel expresion
+   85 asignacion: operando asignacionTK expresion •
 
-    parDerTK  shift, and go to state 189
+    divTK         shift, and go to state 129
+    modTK         shift, and go to state 130
+    oTK           shift, and go to state 131
+    yTK           shift, and go to state 132
+    menorTK       shift, and go to state 134
+    mayorTK       shift, and go to state 135
+    igualTK       shift, and go to state 136
+    menorIgualTK  shift, and go to state 137
+    mayorIgualTK  shift, and go to state 138
+    distintoTK    shift, and go to state 139
+    masTK         shift, and go to state 140
+    menosTK       shift, and go to state 141
+    porTK         shift, and go to state 142
+    divRealTK     shift, and go to state 143
+
+    $default  reduce using rule 85 (asignacion)
+
+    oprel  go to state 144
 
 
 State 154
@@ -2328,11 +2323,10 @@ State 154
    55          | expresion • divRealTK expresion
    56          | expresion • divTK expresion
    57          | expresion • modTK expresion
-   58          | expresion • potenciaTK expresion
-   61          | expresion • yTK expresion
-   62          | expresion • oTK expresion
-   64          | expresion • oprel expresion
-   86 asignacion: operando asignacionTK expresion •
+   60          | expresion • yTK expresion
+   61          | expresion • oTK expresion
+   63          | expresion • oprel expresion
+   76 operando: operando corchIzqTK expresion • corchDerTK
 
     divTK         shift, and go to state 129
     modTK         shift, and go to state 130
@@ -2348,119 +2342,83 @@ State 154
     menosTK       shift, and go to state 141
     porTK         shift, and go to state 142
     divRealTK     shift, and go to state 143
-    potenciaTK    shift, and go to state 144
+    corchDerTK    shift, and go to state 188
 
-    $default  reduce using rule 86 (asignacion)
-
-    oprel  go to state 145
+    oprel  go to state 144
 
 
 State 155
 
-   52 expresion: expresion • masTK expresion
-   53          | expresion • menosTK expresion
-   54          | expresion • porTK expresion
-   55          | expresion • divRealTK expresion
-   56          | expresion • divTK expresion
-   57          | expresion • modTK expresion
-   58          | expresion • potenciaTK expresion
-   61          | expresion • yTK expresion
-   62          | expresion • oTK expresion
-   64          | expresion • oprel expresion
-   77 operando: operando corchIzqTK expresion • corchDerTK
+   75 operando: operando puntoTK identificadorTK •
 
-    divTK         shift, and go to state 129
-    modTK         shift, and go to state 130
-    oTK           shift, and go to state 131
-    yTK           shift, and go to state 132
-    menorTK       shift, and go to state 134
-    mayorTK       shift, and go to state 135
-    igualTK       shift, and go to state 136
-    menorIgualTK  shift, and go to state 137
-    mayorIgualTK  shift, and go to state 138
-    distintoTK    shift, and go to state 139
-    masTK         shift, and go to state 140
-    menosTK       shift, and go to state 141
-    porTK         shift, and go to state 142
-    divRealTK     shift, and go to state 143
-    potenciaTK    shift, and go to state 144
-    corchDerTK    shift, and go to state 190
-
-    oprel  go to state 145
+    $default  reduce using rule 75 (operando)
 
 
 State 156
 
-   76 operando: operando puntoTK identificadorTK •
+   78 instrucciones: instruccion puntoYComaTK instrucciones •
 
-    $default  reduce using rule 76 (operando)
+    $default  reduce using rule 78 (instrucciones)
 
 
 State 157
 
-   79 instrucciones: instruccion puntoYComaTK instrucciones •
+   99 dPForm: entTK • listaId dosPuntosTK dTipo
 
-    $default  reduce using rule 79 (instrucciones)
+    identificadorTK  shift, and go to state 34
+
+    listaId  go to state 189
 
 
 State 158
 
-  100 dPForm: entTK • listaId dosPuntosTK dTipo
+  101 dPForm: esTK • listaId dosPuntosTK dTipo
+
+    identificadorTK  shift, and go to state 34
+
+    listaId  go to state 190
+
+
+State 159
+
+  100 dPForm: salTK • listaId dosPuntosTK dTipo
 
     identificadorTK  shift, and go to state 34
 
     listaId  go to state 191
 
 
-State 159
-
-  102 dPForm: esTK • listaId dosPuntosTK dTipo
-
-    identificadorTK  shift, and go to state 34
-
-    listaId  go to state 192
-
-
 State 160
 
-  101 dPForm: salTK • listaId dosPuntosTK dTipo
+   95 aCabecera: identificadorTK parIzqTK dParForm • parDerTK puntoYComaTK
 
-    identificadorTK  shift, and go to state 34
-
-    listaId  go to state 193
+    parDerTK  shift, and go to state 192
 
 
 State 161
 
-   96 aCabecera: identificadorTK parIzqTK dParForm • parDerTK puntoYComaTK
+   97 dParForm: dPForm • puntoYComaTK dParForm
 
-    parDerTK  shift, and go to state 194
+    puntoYComaTK  shift, and go to state 193
 
 
 State 162
 
-   98 dParForm: dPForm • puntoYComaTK dParForm
+   93 accionD: accionTK aCabecera bloque faccionTK •
 
-    puntoYComaTK  shift, and go to state 195
+    $default  reduce using rule 93 (accionD)
 
 
 State 163
 
-   94 accionD: accionTK aCabecera bloque faccionTK •
+   96 fCabecera: identificadorTK parIzqTK listaDVar • parDerTK devTK dTipo puntoYComaTK
 
-    $default  reduce using rule 94 (accionD)
+    parDerTK  shift, and go to state 194
 
 
 State 164
 
-   97 fCabecera: identificadorTK parIzqTK listaDVar • parDerTK devTK dTipo puntoYComaTK
-
-    parDerTK  shift, and go to state 196
-
-
-State 165
-
-   95 funcionD: funcionTK fCabecera bloque devTK • expresion ffuncionTK
+   94 funcionD: funcionTK fCabecera bloque devTK • expresion ffuncionTK
 
     falsoTK            shift, and go to state 67
     noTK               shift, and go to state 80
@@ -2475,19 +2433,19 @@ State 165
     parIzqTK           shift, and go to state 88
 
     literal    go to state 91
-    expresion  go to state 197
+    expresion  go to state 195
     operando   go to state 93
     funcionLl  go to state 94
 
 
-State 166
+State 165
 
    35 listaDCte: identificadorTK igualTK literal puntoYComaTK listaDCte •
 
     $default  reduce using rule 35 (listaDCte)
 
 
-State 167
+State 166
 
    23 dTipo: tablaTK corchIzqTK expresion • subrangoTK expresion corchDerTK deTK dTipo
    52 expresion: expresion • masTK expresion
@@ -2496,16 +2454,15 @@ State 167
    55          | expresion • divRealTK expresion
    56          | expresion • divTK expresion
    57          | expresion • modTK expresion
-   58          | expresion • potenciaTK expresion
-   61          | expresion • yTK expresion
-   62          | expresion • oTK expresion
-   64          | expresion • oprel expresion
+   60          | expresion • yTK expresion
+   61          | expresion • oTK expresion
+   63          | expresion • oprel expresion
 
     divTK         shift, and go to state 129
     modTK         shift, and go to state 130
     oTK           shift, and go to state 131
     yTK           shift, and go to state 132
-    subrangoTK    shift, and go to state 198
+    subrangoTK    shift, and go to state 196
     menorTK       shift, and go to state 134
     mayorTK       shift, and go to state 135
     igualTK       shift, and go to state 136
@@ -2516,12 +2473,11 @@ State 167
     menosTK       shift, and go to state 141
     porTK         shift, and go to state 142
     divRealTK     shift, and go to state 143
-    potenciaTK    shift, and go to state 144
 
-    oprel  go to state 145
+    oprel  go to state 144
 
 
-State 168
+State 167
 
    33 listaCampos: identificadorTK dosPuntosTK • dTipo puntoYComaTK listaCampos
 
@@ -2545,7 +2501,7 @@ State 168
     menosTK            shift, and go to state 87
     parIzqTK           shift, and go to state 88
 
-    dTipo      go to state 199
+    dTipo      go to state 197
     tipoBase   go to state 90
     literal    go to state 91
     expresion  go to state 92
@@ -2553,32 +2509,50 @@ State 168
     funcionLl  go to state 94
 
 
-State 169
+State 168
 
    22 dTipo: tuplaTK listaCampos ftuplaTK •
 
     $default  reduce using rule 22 (dTipo)
 
 
+State 169
+
+  103 funcionLl: identificadorTK parIzqTK lLl • parDerTK
+
+    parDerTK  shift, and go to state 198
+
+
 State 170
 
-  104 funcionLl: identificadorTK parIzqTK lLl • parDerTK
+   64 expresion: parIzqTK expresion parDerTK •
 
-    parDerTK  shift, and go to state 200
+    $default  reduce using rule 64 (expresion)
 
 
 State 171
 
-   65 expresion: parIzqTK expresion parDerTK •
+   20 listaDTipo: identificadorTK igualTK dTipo puntoYComaTK listaDTipo •
 
-    $default  reduce using rule 65 (expresion)
+    $default  reduce using rule 20 (listaDTipo)
 
 
 State 172
 
-   20 listaDTipo: identificadorTK igualTK dTipo puntoYComaTK listaDTipo •
+   52 expresion: expresion • masTK expresion
+   53          | expresion • menosTK expresion
+   54          | expresion • porTK expresion
+   55          | expresion • divRealTK expresion
+   56          | expresion • divTK expresion
+   56          | expresion divTK expresion •
+   57          | expresion • modTK expresion
+   60          | expresion • yTK expresion
+   61          | expresion • oTK expresion
+   63          | expresion • oprel expresion
 
-    $default  reduce using rule 20 (listaDTipo)
+    $default  reduce using rule 56 (expresion)
+
+    oprel  go to state 144
 
 
 State 173
@@ -2588,18 +2562,15 @@ State 173
    54          | expresion • porTK expresion
    55          | expresion • divRealTK expresion
    56          | expresion • divTK expresion
-   56          | expresion divTK expresion •
    57          | expresion • modTK expresion
-   58          | expresion • potenciaTK expresion
-   61          | expresion • yTK expresion
-   62          | expresion • oTK expresion
-   64          | expresion • oprel expresion
+   57          | expresion modTK expresion •
+   60          | expresion • yTK expresion
+   61          | expresion • oTK expresion
+   63          | expresion • oprel expresion
 
-    potenciaTK  shift, and go to state 144
+    $default  reduce using rule 57 (expresion)
 
-    $default  reduce using rule 56 (expresion)
-
-    oprel  go to state 145
+    oprel  go to state 144
 
 
 State 174
@@ -2610,17 +2581,27 @@ State 174
    55          | expresion • divRealTK expresion
    56          | expresion • divTK expresion
    57          | expresion • modTK expresion
-   57          | expresion modTK expresion •
-   58          | expresion • potenciaTK expresion
-   61          | expresion • yTK expresion
-   62          | expresion • oTK expresion
-   64          | expresion • oprel expresion
+   60          | expresion • yTK expresion
+   61          | expresion • oTK expresion
+   61          | expresion oTK expresion •
+   63          | expresion • oprel expresion
 
-    potenciaTK  shift, and go to state 144
+    divTK         shift, and go to state 129
+    modTK         shift, and go to state 130
+    menorTK       shift, and go to state 134
+    mayorTK       shift, and go to state 135
+    igualTK       shift, and go to state 136
+    menorIgualTK  shift, and go to state 137
+    mayorIgualTK  shift, and go to state 138
+    distintoTK    shift, and go to state 139
+    masTK         shift, and go to state 140
+    menosTK       shift, and go to state 141
+    porTK         shift, and go to state 142
+    divRealTK     shift, and go to state 143
 
-    $default  reduce using rule 57 (expresion)
+    $default  reduce using rule 61 (expresion)
 
-    oprel  go to state 145
+    oprel  go to state 144
 
 
 State 175
@@ -2631,11 +2612,10 @@ State 175
    55          | expresion • divRealTK expresion
    56          | expresion • divTK expresion
    57          | expresion • modTK expresion
-   58          | expresion • potenciaTK expresion
-   61          | expresion • yTK expresion
-   62          | expresion • oTK expresion
-   62          | expresion oTK expresion •
-   64          | expresion • oprel expresion
+   60          | expresion • yTK expresion
+   60          | expresion yTK expresion •
+   61          | expresion • oTK expresion
+   63          | expresion • oprel expresion
 
     divTK         shift, and go to state 129
     modTK         shift, and go to state 130
@@ -2649,47 +2629,13 @@ State 175
     menosTK       shift, and go to state 141
     porTK         shift, and go to state 142
     divRealTK     shift, and go to state 143
-    potenciaTK    shift, and go to state 144
 
-    $default  reduce using rule 62 (expresion)
+    $default  reduce using rule 60 (expresion)
 
-    oprel  go to state 145
+    oprel  go to state 144
 
 
 State 176
-
-   52 expresion: expresion • masTK expresion
-   53          | expresion • menosTK expresion
-   54          | expresion • porTK expresion
-   55          | expresion • divRealTK expresion
-   56          | expresion • divTK expresion
-   57          | expresion • modTK expresion
-   58          | expresion • potenciaTK expresion
-   61          | expresion • yTK expresion
-   61          | expresion yTK expresion •
-   62          | expresion • oTK expresion
-   64          | expresion • oprel expresion
-
-    divTK         shift, and go to state 129
-    modTK         shift, and go to state 130
-    menorTK       shift, and go to state 134
-    mayorTK       shift, and go to state 135
-    igualTK       shift, and go to state 136
-    menorIgualTK  shift, and go to state 137
-    mayorIgualTK  shift, and go to state 138
-    distintoTK    shift, and go to state 139
-    masTK         shift, and go to state 140
-    menosTK       shift, and go to state 141
-    porTK         shift, and go to state 142
-    divRealTK     shift, and go to state 143
-    potenciaTK    shift, and go to state 144
-
-    $default  reduce using rule 61 (expresion)
-
-    oprel  go to state 145
-
-
-State 177
 
    25 dTipo: expresion subrangoTK expresion •
    52 expresion: expresion • masTK expresion
@@ -2698,10 +2644,9 @@ State 177
    55          | expresion • divRealTK expresion
    56          | expresion • divTK expresion
    57          | expresion • modTK expresion
-   58          | expresion • potenciaTK expresion
-   61          | expresion • yTK expresion
-   62          | expresion • oTK expresion
-   64          | expresion • oprel expresion
+   60          | expresion • yTK expresion
+   61          | expresion • oTK expresion
+   63          | expresion • oprel expresion
 
     divTK         shift, and go to state 129
     modTK         shift, and go to state 130
@@ -2717,14 +2662,13 @@ State 177
     menosTK       shift, and go to state 141
     porTK         shift, and go to state 142
     divRealTK     shift, and go to state 143
-    potenciaTK    shift, and go to state 144
 
     $default  reduce using rule 25 (dTipo)
 
-    oprel  go to state 145
+    oprel  go to state 144
 
 
-State 178
+State 177
 
    52 expresion: expresion • masTK expresion
    52          | expresion masTK expresion •
@@ -2733,23 +2677,21 @@ State 178
    55          | expresion • divRealTK expresion
    56          | expresion • divTK expresion
    57          | expresion • modTK expresion
-   58          | expresion • potenciaTK expresion
-   61          | expresion • yTK expresion
-   62          | expresion • oTK expresion
-   64          | expresion • oprel expresion
+   60          | expresion • yTK expresion
+   61          | expresion • oTK expresion
+   63          | expresion • oprel expresion
 
-    divTK       shift, and go to state 129
-    modTK       shift, and go to state 130
-    porTK       shift, and go to state 142
-    divRealTK   shift, and go to state 143
-    potenciaTK  shift, and go to state 144
+    divTK      shift, and go to state 129
+    modTK      shift, and go to state 130
+    porTK      shift, and go to state 142
+    divRealTK  shift, and go to state 143
 
     $default  reduce using rule 52 (expresion)
 
-    oprel  go to state 145
+    oprel  go to state 144
 
 
-State 179
+State 178
 
    52 expresion: expresion • masTK expresion
    53          | expresion • menosTK expresion
@@ -2758,23 +2700,21 @@ State 179
    55          | expresion • divRealTK expresion
    56          | expresion • divTK expresion
    57          | expresion • modTK expresion
-   58          | expresion • potenciaTK expresion
-   61          | expresion • yTK expresion
-   62          | expresion • oTK expresion
-   64          | expresion • oprel expresion
+   60          | expresion • yTK expresion
+   61          | expresion • oTK expresion
+   63          | expresion • oprel expresion
 
-    divTK       shift, and go to state 129
-    modTK       shift, and go to state 130
-    porTK       shift, and go to state 142
-    divRealTK   shift, and go to state 143
-    potenciaTK  shift, and go to state 144
+    divTK      shift, and go to state 129
+    modTK      shift, and go to state 130
+    porTK      shift, and go to state 142
+    divRealTK  shift, and go to state 143
 
     $default  reduce using rule 53 (expresion)
 
-    oprel  go to state 145
+    oprel  go to state 144
 
 
-State 180
+State 179
 
    52 expresion: expresion • masTK expresion
    53          | expresion • menosTK expresion
@@ -2783,19 +2723,16 @@ State 180
    55          | expresion • divRealTK expresion
    56          | expresion • divTK expresion
    57          | expresion • modTK expresion
-   58          | expresion • potenciaTK expresion
-   61          | expresion • yTK expresion
-   62          | expresion • oTK expresion
-   64          | expresion • oprel expresion
-
-    potenciaTK  shift, and go to state 144
+   60          | expresion • yTK expresion
+   61          | expresion • oTK expresion
+   63          | expresion • oprel expresion
 
     $default  reduce using rule 54 (expresion)
 
-    oprel  go to state 145
+    oprel  go to state 144
 
 
-State 181
+State 180
 
    52 expresion: expresion • masTK expresion
    53          | expresion • menosTK expresion
@@ -2804,40 +2741,16 @@ State 181
    55          | expresion divRealTK expresion •
    56          | expresion • divTK expresion
    57          | expresion • modTK expresion
-   58          | expresion • potenciaTK expresion
-   61          | expresion • yTK expresion
-   62          | expresion • oTK expresion
-   64          | expresion • oprel expresion
-
-    potenciaTK  shift, and go to state 144
+   60          | expresion • yTK expresion
+   61          | expresion • oTK expresion
+   63          | expresion • oprel expresion
 
     $default  reduce using rule 55 (expresion)
 
-    oprel  go to state 145
+    oprel  go to state 144
 
 
-State 182
-
-   52 expresion: expresion • masTK expresion
-   53          | expresion • menosTK expresion
-   54          | expresion • porTK expresion
-   55          | expresion • divRealTK expresion
-   56          | expresion • divTK expresion
-   57          | expresion • modTK expresion
-   58          | expresion • potenciaTK expresion
-   58          | expresion potenciaTK expresion •
-   61          | expresion • yTK expresion
-   62          | expresion • oTK expresion
-   64          | expresion • oprel expresion
-
-    potenciaTK  shift, and go to state 144
-
-    $default  reduce using rule 58 (expresion)
-
-    oprel  go to state 145
-
-
-State 183
+State 181
 
    52 expresion: expresion • masTK expresion
    53          | expresion • menosTK expresion
@@ -2845,19 +2758,17 @@ State 183
    55          | expresion • divRealTK expresion
    56          | expresion • divTK expresion
    57          | expresion • modTK expresion
-   58          | expresion • potenciaTK expresion
-   61          | expresion • yTK expresion
-   62          | expresion • oTK expresion
-   64          | expresion • oprel expresion
-   64          | expresion oprel expresion •
+   60          | expresion • yTK expresion
+   61          | expresion • oTK expresion
+   63          | expresion • oprel expresion
+   63          | expresion oprel expresion •
 
-    divTK       shift, and go to state 129
-    modTK       shift, and go to state 130
-    masTK       shift, and go to state 140
-    menosTK     shift, and go to state 141
-    porTK       shift, and go to state 142
-    divRealTK   shift, and go to state 143
-    potenciaTK  shift, and go to state 144
+    divTK      shift, and go to state 129
+    modTK      shift, and go to state 130
+    masTK      shift, and go to state 140
+    menosTK    shift, and go to state 141
+    porTK      shift, and go to state 142
+    divRealTK  shift, and go to state 143
 
     menorTK       error (nonassociative)
     mayorTK       error (nonassociative)
@@ -2866,12 +2777,12 @@ State 183
     mayorIgualTK  error (nonassociative)
     distintoTK    error (nonassociative)
 
-    $default  reduce using rule 64 (expresion)
+    $default  reduce using rule 63 (expresion)
 
-    oprel  go to state 145
+    oprel  go to state 144
 
 
-State 184
+State 182
 
    43 listaDVar: listaId dosPuntosTK dTipo puntoYComaTK • listaDVar
 
@@ -2879,18 +2790,18 @@ State 184
 
     $default  reduce using rule 44 (listaDVar)
 
-    listaDVar  go to state 201
+    listaDVar  go to state 199
     listaId    go to state 36
 
 
-State 185
+State 183
 
-   92 itCotaExp: mientrasTK expresion hacerTK instrucciones • fmientrasTK
+   91 itCotaExp: mientrasTK expresion hacerTK instrucciones • fmientrasTK
 
-    fmientrasTK  shift, and go to state 202
+    fmientrasTK  shift, and go to state 200
 
 
-State 186
+State 184
 
    52 expresion: expresion • masTK expresion
    53          | expresion • menosTK expresion
@@ -2898,14 +2809,13 @@ State 186
    55          | expresion • divRealTK expresion
    56          | expresion • divTK expresion
    57          | expresion • modTK expresion
-   58          | expresion • potenciaTK expresion
-   61          | expresion • yTK expresion
-   62          | expresion • oTK expresion
-   64          | expresion • oprel expresion
-   93 itCotaFija: paraTK identificadorTK asignacionTK expresion • hastaTK expresion hacerTK instrucciones fparaTK
+   60          | expresion • yTK expresion
+   61          | expresion • oTK expresion
+   63          | expresion • oprel expresion
+   92 itCotaFija: paraTK identificadorTK asignacionTK expresion • hastaTK expresion hacerTK instrucciones fparaTK
 
     divTK         shift, and go to state 129
-    hastaTK       shift, and go to state 203
+    hastaTK       shift, and go to state 201
     modTK         shift, and go to state 130
     oTK           shift, and go to state 131
     yTK           shift, and go to state 132
@@ -2919,25 +2829,24 @@ State 186
     menosTK       shift, and go to state 141
     porTK         shift, and go to state 142
     divRealTK     shift, and go to state 143
-    potenciaTK    shift, and go to state 144
 
-    oprel  go to state 145
-
-
-State 187
-
-   87 alternativa: siTK expresion entoncesTK instrucciones • listaOpciones fsiTK
-
-    sinoSiTK  shift, and go to state 204
-
-    $default  reduce using rule 89 (listaOpciones)
-
-    listaOpciones  go to state 205
+    oprel  go to state 144
 
 
-State 188
+State 185
 
-  105 lLl: expresion comaTK • lLl
+   86 alternativa: siTK expresion entoncesTK instrucciones • listaOpciones fsiTK
+
+    sinoSiTK  shift, and go to state 202
+
+    $default  reduce using rule 88 (listaOpciones)
+
+    listaOpciones  go to state 203
+
+
+State 186
+
+  104 lLl: expresion comaTK • lLl
 
     falsoTK            shift, and go to state 67
     noTK               shift, and go to state 80
@@ -2952,76 +2861,76 @@ State 188
     parIzqTK           shift, and go to state 88
 
     literal    go to state 91
-    expresion  go to state 152
+    expresion  go to state 151
     operando   go to state 93
     funcionLl  go to state 94
-    lLl        go to state 206
+    lLl        go to state 204
+
+
+State 187
+
+  102 accionLl: identificadorTK parIzqTK lLl parDerTK •
+
+    $default  reduce using rule 102 (accionLl)
+
+
+State 188
+
+   76 operando: operando corchIzqTK expresion corchDerTK •
+
+    $default  reduce using rule 76 (operando)
 
 
 State 189
 
-  103 accionLl: identificadorTK parIzqTK lLl parDerTK •
+   99 dPForm: entTK listaId • dosPuntosTK dTipo
 
-    $default  reduce using rule 103 (accionLl)
+    dosPuntosTK  shift, and go to state 205
 
 
 State 190
 
-   77 operando: operando corchIzqTK expresion corchDerTK •
+  101 dPForm: esTK listaId • dosPuntosTK dTipo
 
-    $default  reduce using rule 77 (operando)
+    dosPuntosTK  shift, and go to state 206
 
 
 State 191
 
-  100 dPForm: entTK listaId • dosPuntosTK dTipo
+  100 dPForm: salTK listaId • dosPuntosTK dTipo
 
     dosPuntosTK  shift, and go to state 207
 
 
 State 192
 
-  102 dPForm: esTK listaId • dosPuntosTK dTipo
+   95 aCabecera: identificadorTK parIzqTK dParForm parDerTK • puntoYComaTK
 
-    dosPuntosTK  shift, and go to state 208
+    puntoYComaTK  shift, and go to state 208
 
 
 State 193
 
-  101 dPForm: salTK listaId • dosPuntosTK dTipo
+   97 dParForm: dPForm puntoYComaTK • dParForm
 
-    dosPuntosTK  shift, and go to state 209
+    entTK  shift, and go to state 157
+    esTK   shift, and go to state 158
+    salTK  shift, and go to state 159
+
+    $default  reduce using rule 98 (dParForm)
+
+    dParForm  go to state 209
+    dPForm    go to state 161
 
 
 State 194
 
-   96 aCabecera: identificadorTK parIzqTK dParForm parDerTK • puntoYComaTK
+   96 fCabecera: identificadorTK parIzqTK listaDVar parDerTK • devTK dTipo puntoYComaTK
 
-    puntoYComaTK  shift, and go to state 210
+    devTK  shift, and go to state 210
 
 
 State 195
-
-   98 dParForm: dPForm puntoYComaTK • dParForm
-
-    entTK  shift, and go to state 158
-    esTK   shift, and go to state 159
-    salTK  shift, and go to state 160
-
-    $default  reduce using rule 99 (dParForm)
-
-    dParForm  go to state 211
-    dPForm    go to state 162
-
-
-State 196
-
-   97 fCabecera: identificadorTK parIzqTK listaDVar parDerTK • devTK dTipo puntoYComaTK
-
-    devTK  shift, and go to state 212
-
-
-State 197
 
    52 expresion: expresion • masTK expresion
    53          | expresion • menosTK expresion
@@ -3029,14 +2938,13 @@ State 197
    55          | expresion • divRealTK expresion
    56          | expresion • divTK expresion
    57          | expresion • modTK expresion
-   58          | expresion • potenciaTK expresion
-   61          | expresion • yTK expresion
-   62          | expresion • oTK expresion
-   64          | expresion • oprel expresion
-   95 funcionD: funcionTK fCabecera bloque devTK expresion • ffuncionTK
+   60          | expresion • yTK expresion
+   61          | expresion • oTK expresion
+   63          | expresion • oprel expresion
+   94 funcionD: funcionTK fCabecera bloque devTK expresion • ffuncionTK
 
     divTK         shift, and go to state 129
-    ffuncionTK    shift, and go to state 213
+    ffuncionTK    shift, and go to state 211
     modTK         shift, and go to state 130
     oTK           shift, and go to state 131
     yTK           shift, and go to state 132
@@ -3050,14 +2958,63 @@ State 197
     menosTK       shift, and go to state 141
     porTK         shift, and go to state 142
     divRealTK     shift, and go to state 143
-    potenciaTK    shift, and go to state 144
 
-    oprel  go to state 145
+    oprel  go to state 144
+
+
+State 196
+
+   23 dTipo: tablaTK corchIzqTK expresion subrangoTK • expresion corchDerTK deTK dTipo
+
+    falsoTK            shift, and go to state 67
+    noTK               shift, and go to state 80
+    verdaderoTK        shift, and go to state 68
+    identificadorTK    shift, and go to state 100
+    literalEnteroTK    shift, and go to state 69
+    literalRealTK      shift, and go to state 70
+    literalCaracterTK  shift, and go to state 71
+    literalCadenaTK    shift, and go to state 72
+    masTK              shift, and go to state 86
+    menosTK            shift, and go to state 87
+    parIzqTK           shift, and go to state 88
+
+    literal    go to state 91
+    expresion  go to state 212
+    operando   go to state 93
+    funcionLl  go to state 94
+
+
+State 197
+
+   33 listaCampos: identificadorTK dosPuntosTK dTipo • puntoYComaTK listaCampos
+
+    puntoYComaTK  shift, and go to state 213
 
 
 State 198
 
-   23 dTipo: tablaTK corchIzqTK expresion subrangoTK • expresion corchDerTK deTK dTipo
+  103 funcionLl: identificadorTK parIzqTK lLl parDerTK •
+
+    $default  reduce using rule 103 (funcionLl)
+
+
+State 199
+
+   43 listaDVar: listaId dosPuntosTK dTipo puntoYComaTK listaDVar •
+
+    $default  reduce using rule 43 (listaDVar)
+
+
+State 200
+
+   91 itCotaExp: mientrasTK expresion hacerTK instrucciones fmientrasTK •
+
+    $default  reduce using rule 91 (itCotaExp)
+
+
+State 201
+
+   92 itCotaFija: paraTK identificadorTK asignacionTK expresion hastaTK • expresion hacerTK instrucciones fparaTK
 
     falsoTK            shift, and go to state 67
     noTK               shift, and go to state 80
@@ -3077,64 +3034,58 @@ State 198
     funcionLl  go to state 94
 
 
-State 199
-
-   33 listaCampos: identificadorTK dosPuntosTK dTipo • puntoYComaTK listaCampos
-
-    puntoYComaTK  shift, and go to state 215
-
-
-State 200
-
-  104 funcionLl: identificadorTK parIzqTK lLl parDerTK •
-
-    $default  reduce using rule 104 (funcionLl)
-
-
-State 201
-
-   43 listaDVar: listaId dosPuntosTK dTipo puntoYComaTK listaDVar •
-
-    $default  reduce using rule 43 (listaDVar)
-
-
 State 202
 
-   92 itCotaExp: mientrasTK expresion hacerTK instrucciones fmientrasTK •
+   87 listaOpciones: sinoSiTK • expresion entoncesTK instrucciones listaOpciones
 
-    $default  reduce using rule 92 (itCotaExp)
+    falsoTK            shift, and go to state 67
+    noTK               shift, and go to state 80
+    verdaderoTK        shift, and go to state 68
+    identificadorTK    shift, and go to state 100
+    literalEnteroTK    shift, and go to state 69
+    literalRealTK      shift, and go to state 70
+    literalCaracterTK  shift, and go to state 71
+    literalCadenaTK    shift, and go to state 72
+    masTK              shift, and go to state 86
+    menosTK            shift, and go to state 87
+    parIzqTK           shift, and go to state 88
+
+    literal    go to state 91
+    expresion  go to state 215
+    operando   go to state 93
+    funcionLl  go to state 94
 
 
 State 203
 
-   93 itCotaFija: paraTK identificadorTK asignacionTK expresion hastaTK • expresion hacerTK instrucciones fparaTK
+   86 alternativa: siTK expresion entoncesTK instrucciones listaOpciones • fsiTK
 
-    falsoTK            shift, and go to state 67
-    noTK               shift, and go to state 80
-    verdaderoTK        shift, and go to state 68
-    identificadorTK    shift, and go to state 100
-    literalEnteroTK    shift, and go to state 69
-    literalRealTK      shift, and go to state 70
-    literalCaracterTK  shift, and go to state 71
-    literalCadenaTK    shift, and go to state 72
-    masTK              shift, and go to state 86
-    menosTK            shift, and go to state 87
-    parIzqTK           shift, and go to state 88
-
-    literal    go to state 91
-    expresion  go to state 216
-    operando   go to state 93
-    funcionLl  go to state 94
+    fsiTK  shift, and go to state 216
 
 
 State 204
 
-   88 listaOpciones: sinoSiTK • expresion entoncesTK instrucciones listaOpciones
+  104 lLl: expresion comaTK lLl •
 
+    $default  reduce using rule 104 (lLl)
+
+
+State 205
+
+   99 dPForm: entTK listaId dosPuntosTK • dTipo
+
+    booleanoTK         shift, and go to state 76
+    cadenaTK           shift, and go to state 77
+    caracterTK         shift, and go to state 78
+    enteroTK           shift, and go to state 79
     falsoTK            shift, and go to state 67
     noTK               shift, and go to state 80
+    realTK             shift, and go to state 81
+    refTK              shift, and go to state 82
+    tablaTK            shift, and go to state 83
+    tuplaTK            shift, and go to state 84
     verdaderoTK        shift, and go to state 68
-    identificadorTK    shift, and go to state 100
+    identificadorTK    shift, and go to state 85
     literalEnteroTK    shift, and go to state 69
     literalRealTK      shift, and go to state 70
     literalCaracterTK  shift, and go to state 71
@@ -3143,29 +3094,49 @@ State 204
     menosTK            shift, and go to state 87
     parIzqTK           shift, and go to state 88
 
+    dTipo      go to state 217
+    tipoBase   go to state 90
     literal    go to state 91
-    expresion  go to state 217
+    expresion  go to state 92
     operando   go to state 93
     funcionLl  go to state 94
 
 
-State 205
-
-   87 alternativa: siTK expresion entoncesTK instrucciones listaOpciones • fsiTK
-
-    fsiTK  shift, and go to state 218
-
-
 State 206
 
-  105 lLl: expresion comaTK lLl •
+  101 dPForm: esTK listaId dosPuntosTK • dTipo
 
-    $default  reduce using rule 105 (lLl)
+    booleanoTK         shift, and go to state 76
+    cadenaTK           shift, and go to state 77
+    caracterTK         shift, and go to state 78
+    enteroTK           shift, and go to state 79
+    falsoTK            shift, and go to state 67
+    noTK               shift, and go to state 80
+    realTK             shift, and go to state 81
+    refTK              shift, and go to state 82
+    tablaTK            shift, and go to state 83
+    tuplaTK            shift, and go to state 84
+    verdaderoTK        shift, and go to state 68
+    identificadorTK    shift, and go to state 85
+    literalEnteroTK    shift, and go to state 69
+    literalRealTK      shift, and go to state 70
+    literalCaracterTK  shift, and go to state 71
+    literalCadenaTK    shift, and go to state 72
+    masTK              shift, and go to state 86
+    menosTK            shift, and go to state 87
+    parIzqTK           shift, and go to state 88
+
+    dTipo      go to state 218
+    tipoBase   go to state 90
+    literal    go to state 91
+    expresion  go to state 92
+    operando   go to state 93
+    funcionLl  go to state 94
 
 
 State 207
 
-  100 dPForm: entTK listaId dosPuntosTK • dTipo
+  100 dPForm: salTK listaId dosPuntosTK • dTipo
 
     booleanoTK         shift, and go to state 76
     cadenaTK           shift, and go to state 77
@@ -3197,7 +3168,21 @@ State 207
 
 State 208
 
-  102 dPForm: esTK listaId dosPuntosTK • dTipo
+   95 aCabecera: identificadorTK parIzqTK dParForm parDerTK puntoYComaTK •
+
+    $default  reduce using rule 95 (aCabecera)
+
+
+State 209
+
+   97 dParForm: dPForm puntoYComaTK dParForm •
+
+    $default  reduce using rule 97 (dParForm)
+
+
+State 210
+
+   96 fCabecera: identificadorTK parIzqTK listaDVar parDerTK devTK • dTipo puntoYComaTK
 
     booleanoTK         shift, and go to state 76
     cadenaTK           shift, and go to state 77
@@ -3227,92 +3212,14 @@ State 208
     funcionLl  go to state 94
 
 
-State 209
-
-  101 dPForm: salTK listaId dosPuntosTK • dTipo
-
-    booleanoTK         shift, and go to state 76
-    cadenaTK           shift, and go to state 77
-    caracterTK         shift, and go to state 78
-    enteroTK           shift, and go to state 79
-    falsoTK            shift, and go to state 67
-    noTK               shift, and go to state 80
-    realTK             shift, and go to state 81
-    refTK              shift, and go to state 82
-    tablaTK            shift, and go to state 83
-    tuplaTK            shift, and go to state 84
-    verdaderoTK        shift, and go to state 68
-    identificadorTK    shift, and go to state 85
-    literalEnteroTK    shift, and go to state 69
-    literalRealTK      shift, and go to state 70
-    literalCaracterTK  shift, and go to state 71
-    literalCadenaTK    shift, and go to state 72
-    masTK              shift, and go to state 86
-    menosTK            shift, and go to state 87
-    parIzqTK           shift, and go to state 88
-
-    dTipo      go to state 221
-    tipoBase   go to state 90
-    literal    go to state 91
-    expresion  go to state 92
-    operando   go to state 93
-    funcionLl  go to state 94
-
-
-State 210
-
-   96 aCabecera: identificadorTK parIzqTK dParForm parDerTK puntoYComaTK •
-
-    $default  reduce using rule 96 (aCabecera)
-
-
 State 211
 
-   98 dParForm: dPForm puntoYComaTK dParForm •
+   94 funcionD: funcionTK fCabecera bloque devTK expresion ffuncionTK •
 
-    $default  reduce using rule 98 (dParForm)
+    $default  reduce using rule 94 (funcionD)
 
 
 State 212
-
-   97 fCabecera: identificadorTK parIzqTK listaDVar parDerTK devTK • dTipo puntoYComaTK
-
-    booleanoTK         shift, and go to state 76
-    cadenaTK           shift, and go to state 77
-    caracterTK         shift, and go to state 78
-    enteroTK           shift, and go to state 79
-    falsoTK            shift, and go to state 67
-    noTK               shift, and go to state 80
-    realTK             shift, and go to state 81
-    refTK              shift, and go to state 82
-    tablaTK            shift, and go to state 83
-    tuplaTK            shift, and go to state 84
-    verdaderoTK        shift, and go to state 68
-    identificadorTK    shift, and go to state 85
-    literalEnteroTK    shift, and go to state 69
-    literalRealTK      shift, and go to state 70
-    literalCaracterTK  shift, and go to state 71
-    literalCadenaTK    shift, and go to state 72
-    masTK              shift, and go to state 86
-    menosTK            shift, and go to state 87
-    parIzqTK           shift, and go to state 88
-
-    dTipo      go to state 222
-    tipoBase   go to state 90
-    literal    go to state 91
-    expresion  go to state 92
-    operando   go to state 93
-    funcionLl  go to state 94
-
-
-State 213
-
-   95 funcionD: funcionTK fCabecera bloque devTK expresion ffuncionTK •
-
-    $default  reduce using rule 95 (funcionD)
-
-
-State 214
 
    23 dTipo: tablaTK corchIzqTK expresion subrangoTK expresion • corchDerTK deTK dTipo
    52 expresion: expresion • masTK expresion
@@ -3321,10 +3228,9 @@ State 214
    55          | expresion • divRealTK expresion
    56          | expresion • divTK expresion
    57          | expresion • modTK expresion
-   58          | expresion • potenciaTK expresion
-   61          | expresion • yTK expresion
-   62          | expresion • oTK expresion
-   64          | expresion • oprel expresion
+   60          | expresion • yTK expresion
+   61          | expresion • oTK expresion
+   63          | expresion • oprel expresion
 
     divTK         shift, and go to state 129
     modTK         shift, and go to state 130
@@ -3340,13 +3246,12 @@ State 214
     menosTK       shift, and go to state 141
     porTK         shift, and go to state 142
     divRealTK     shift, and go to state 143
-    potenciaTK    shift, and go to state 144
-    corchDerTK    shift, and go to state 223
+    corchDerTK    shift, and go to state 221
 
-    oprel  go to state 145
+    oprel  go to state 144
 
 
-State 215
+State 213
 
    33 listaCampos: identificadorTK dosPuntosTK dTipo puntoYComaTK • listaCampos
 
@@ -3354,129 +3259,125 @@ State 215
 
     $default  reduce using rule 34 (listaCampos)
 
-    listaCampos  go to state 224
+    listaCampos  go to state 222
+
+
+State 214
+
+   52 expresion: expresion • masTK expresion
+   53          | expresion • menosTK expresion
+   54          | expresion • porTK expresion
+   55          | expresion • divRealTK expresion
+   56          | expresion • divTK expresion
+   57          | expresion • modTK expresion
+   60          | expresion • yTK expresion
+   61          | expresion • oTK expresion
+   63          | expresion • oprel expresion
+   92 itCotaFija: paraTK identificadorTK asignacionTK expresion hastaTK expresion • hacerTK instrucciones fparaTK
+
+    divTK         shift, and go to state 129
+    hacerTK       shift, and go to state 223
+    modTK         shift, and go to state 130
+    oTK           shift, and go to state 131
+    yTK           shift, and go to state 132
+    menorTK       shift, and go to state 134
+    mayorTK       shift, and go to state 135
+    igualTK       shift, and go to state 136
+    menorIgualTK  shift, and go to state 137
+    mayorIgualTK  shift, and go to state 138
+    distintoTK    shift, and go to state 139
+    masTK         shift, and go to state 140
+    menosTK       shift, and go to state 141
+    porTK         shift, and go to state 142
+    divRealTK     shift, and go to state 143
+
+    oprel  go to state 144
+
+
+State 215
+
+   52 expresion: expresion • masTK expresion
+   53          | expresion • menosTK expresion
+   54          | expresion • porTK expresion
+   55          | expresion • divRealTK expresion
+   56          | expresion • divTK expresion
+   57          | expresion • modTK expresion
+   60          | expresion • yTK expresion
+   61          | expresion • oTK expresion
+   63          | expresion • oprel expresion
+   87 listaOpciones: sinoSiTK expresion • entoncesTK instrucciones listaOpciones
+
+    divTK         shift, and go to state 129
+    modTK         shift, and go to state 130
+    oTK           shift, and go to state 131
+    yTK           shift, and go to state 132
+    entoncesTK    shift, and go to state 224
+    menorTK       shift, and go to state 134
+    mayorTK       shift, and go to state 135
+    igualTK       shift, and go to state 136
+    menorIgualTK  shift, and go to state 137
+    mayorIgualTK  shift, and go to state 138
+    distintoTK    shift, and go to state 139
+    masTK         shift, and go to state 140
+    menosTK       shift, and go to state 141
+    porTK         shift, and go to state 142
+    divRealTK     shift, and go to state 143
+
+    oprel  go to state 144
 
 
 State 216
 
-   52 expresion: expresion • masTK expresion
-   53          | expresion • menosTK expresion
-   54          | expresion • porTK expresion
-   55          | expresion • divRealTK expresion
-   56          | expresion • divTK expresion
-   57          | expresion • modTK expresion
-   58          | expresion • potenciaTK expresion
-   61          | expresion • yTK expresion
-   62          | expresion • oTK expresion
-   64          | expresion • oprel expresion
-   93 itCotaFija: paraTK identificadorTK asignacionTK expresion hastaTK expresion • hacerTK instrucciones fparaTK
+   86 alternativa: siTK expresion entoncesTK instrucciones listaOpciones fsiTK •
 
-    divTK         shift, and go to state 129
-    hacerTK       shift, and go to state 225
-    modTK         shift, and go to state 130
-    oTK           shift, and go to state 131
-    yTK           shift, and go to state 132
-    menorTK       shift, and go to state 134
-    mayorTK       shift, and go to state 135
-    igualTK       shift, and go to state 136
-    menorIgualTK  shift, and go to state 137
-    mayorIgualTK  shift, and go to state 138
-    distintoTK    shift, and go to state 139
-    masTK         shift, and go to state 140
-    menosTK       shift, and go to state 141
-    porTK         shift, and go to state 142
-    divRealTK     shift, and go to state 143
-    potenciaTK    shift, and go to state 144
-
-    oprel  go to state 145
+    $default  reduce using rule 86 (alternativa)
 
 
 State 217
 
-   52 expresion: expresion • masTK expresion
-   53          | expresion • menosTK expresion
-   54          | expresion • porTK expresion
-   55          | expresion • divRealTK expresion
-   56          | expresion • divTK expresion
-   57          | expresion • modTK expresion
-   58          | expresion • potenciaTK expresion
-   61          | expresion • yTK expresion
-   62          | expresion • oTK expresion
-   64          | expresion • oprel expresion
-   88 listaOpciones: sinoSiTK expresion • entoncesTK instrucciones listaOpciones
+   99 dPForm: entTK listaId dosPuntosTK dTipo •
 
-    divTK         shift, and go to state 129
-    modTK         shift, and go to state 130
-    oTK           shift, and go to state 131
-    yTK           shift, and go to state 132
-    entoncesTK    shift, and go to state 226
-    menorTK       shift, and go to state 134
-    mayorTK       shift, and go to state 135
-    igualTK       shift, and go to state 136
-    menorIgualTK  shift, and go to state 137
-    mayorIgualTK  shift, and go to state 138
-    distintoTK    shift, and go to state 139
-    masTK         shift, and go to state 140
-    menosTK       shift, and go to state 141
-    porTK         shift, and go to state 142
-    divRealTK     shift, and go to state 143
-    potenciaTK    shift, and go to state 144
-
-    oprel  go to state 145
+    $default  reduce using rule 99 (dPForm)
 
 
 State 218
 
-   87 alternativa: siTK expresion entoncesTK instrucciones listaOpciones fsiTK •
+  101 dPForm: esTK listaId dosPuntosTK dTipo •
 
-    $default  reduce using rule 87 (alternativa)
+    $default  reduce using rule 101 (dPForm)
 
 
 State 219
 
-  100 dPForm: entTK listaId dosPuntosTK dTipo •
+  100 dPForm: salTK listaId dosPuntosTK dTipo •
 
     $default  reduce using rule 100 (dPForm)
 
 
 State 220
 
-  102 dPForm: esTK listaId dosPuntosTK dTipo •
+   96 fCabecera: identificadorTK parIzqTK listaDVar parDerTK devTK dTipo • puntoYComaTK
 
-    $default  reduce using rule 102 (dPForm)
+    puntoYComaTK  shift, and go to state 225
 
 
 State 221
 
-  101 dPForm: salTK listaId dosPuntosTK dTipo •
+   23 dTipo: tablaTK corchIzqTK expresion subrangoTK expresion corchDerTK • deTK dTipo
 
-    $default  reduce using rule 101 (dPForm)
+    deTK  shift, and go to state 226
 
 
 State 222
-
-   97 fCabecera: identificadorTK parIzqTK listaDVar parDerTK devTK dTipo • puntoYComaTK
-
-    puntoYComaTK  shift, and go to state 227
-
-
-State 223
-
-   23 dTipo: tablaTK corchIzqTK expresion subrangoTK expresion corchDerTK • deTK dTipo
-
-    deTK  shift, and go to state 228
-
-
-State 224
 
    33 listaCampos: identificadorTK dosPuntosTK dTipo puntoYComaTK listaCampos •
 
     $default  reduce using rule 33 (listaCampos)
 
 
-State 225
+State 223
 
-   93 itCotaFija: paraTK identificadorTK asignacionTK expresion hastaTK expresion hacerTK • instrucciones fparaTK
+   92 itCotaFija: paraTK identificadorTK asignacionTK expresion hastaTK expresion hacerTK • instrucciones fparaTK
 
     continuarTK      shift, and go to state 39
     mientrasTK       shift, and go to state 40
@@ -3485,7 +3386,7 @@ State 225
     identificadorTK  shift, and go to state 43
 
     operando       go to state 44
-    instrucciones  go to state 229
+    instrucciones  go to state 227
     instruccion    go to state 46
     asignacion     go to state 47
     alternativa    go to state 48
@@ -3493,37 +3394,37 @@ State 225
     itCotaExp      go to state 50
     itCotaFija     go to state 51
     accionLl       go to state 52
+
+
+State 224
+
+   87 listaOpciones: sinoSiTK expresion entoncesTK • instrucciones listaOpciones
+
+    continuarTK      shift, and go to state 39
+    mientrasTK       shift, and go to state 40
+    paraTK           shift, and go to state 41
+    siTK             shift, and go to state 42
+    identificadorTK  shift, and go to state 43
+
+    operando       go to state 44
+    instrucciones  go to state 228
+    instruccion    go to state 46
+    asignacion     go to state 47
+    alternativa    go to state 48
+    iteracion      go to state 49
+    itCotaExp      go to state 50
+    itCotaFija     go to state 51
+    accionLl       go to state 52
+
+
+State 225
+
+   96 fCabecera: identificadorTK parIzqTK listaDVar parDerTK devTK dTipo puntoYComaTK •
+
+    $default  reduce using rule 96 (fCabecera)
 
 
 State 226
-
-   88 listaOpciones: sinoSiTK expresion entoncesTK • instrucciones listaOpciones
-
-    continuarTK      shift, and go to state 39
-    mientrasTK       shift, and go to state 40
-    paraTK           shift, and go to state 41
-    siTK             shift, and go to state 42
-    identificadorTK  shift, and go to state 43
-
-    operando       go to state 44
-    instrucciones  go to state 230
-    instruccion    go to state 46
-    asignacion     go to state 47
-    alternativa    go to state 48
-    iteracion      go to state 49
-    itCotaExp      go to state 50
-    itCotaFija     go to state 51
-    accionLl       go to state 52
-
-
-State 227
-
-   97 fCabecera: identificadorTK parIzqTK listaDVar parDerTK devTK dTipo puntoYComaTK •
-
-    $default  reduce using rule 97 (fCabecera)
-
-
-State 228
 
    23 dTipo: tablaTK corchIzqTK expresion subrangoTK expresion corchDerTK deTK • dTipo
 
@@ -3547,7 +3448,7 @@ State 228
     menosTK            shift, and go to state 87
     parIzqTK           shift, and go to state 88
 
-    dTipo      go to state 231
+    dTipo      go to state 229
     tipoBase   go to state 90
     literal    go to state 91
     expresion  go to state 92
@@ -3555,40 +3456,40 @@ State 228
     funcionLl  go to state 94
 
 
+State 227
+
+   92 itCotaFija: paraTK identificadorTK asignacionTK expresion hastaTK expresion hacerTK instrucciones • fparaTK
+
+    fparaTK  shift, and go to state 230
+
+
+State 228
+
+   87 listaOpciones: sinoSiTK expresion entoncesTK instrucciones • listaOpciones
+
+    sinoSiTK  shift, and go to state 202
+
+    $default  reduce using rule 88 (listaOpciones)
+
+    listaOpciones  go to state 231
+
+
 State 229
-
-   93 itCotaFija: paraTK identificadorTK asignacionTK expresion hastaTK expresion hacerTK instrucciones • fparaTK
-
-    fparaTK  shift, and go to state 232
-
-
-State 230
-
-   88 listaOpciones: sinoSiTK expresion entoncesTK instrucciones • listaOpciones
-
-    sinoSiTK  shift, and go to state 204
-
-    $default  reduce using rule 89 (listaOpciones)
-
-    listaOpciones  go to state 233
-
-
-State 231
 
    23 dTipo: tablaTK corchIzqTK expresion subrangoTK expresion corchDerTK deTK dTipo •
 
     $default  reduce using rule 23 (dTipo)
 
 
-State 232
+State 230
 
-   93 itCotaFija: paraTK identificadorTK asignacionTK expresion hastaTK expresion hacerTK instrucciones fparaTK •
+   92 itCotaFija: paraTK identificadorTK asignacionTK expresion hastaTK expresion hacerTK instrucciones fparaTK •
 
-    $default  reduce using rule 93 (itCotaFija)
+    $default  reduce using rule 92 (itCotaFija)
 
 
-State 233
+State 231
 
-   88 listaOpciones: sinoSiTK expresion entoncesTK instrucciones listaOpciones •
+   87 listaOpciones: sinoSiTK expresion entoncesTK instrucciones listaOpciones •
 
-    $default  reduce using rule 88 (listaOpciones)
+    $default  reduce using rule 87 (listaOpciones)

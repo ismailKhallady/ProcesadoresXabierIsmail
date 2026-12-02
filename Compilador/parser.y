@@ -432,14 +432,11 @@ instruccion
 	;
 asignacion
 	: operando asignacionTK expresion	{
-		int t; 
 		NombreDeTipoT tipoVar = consultarTipo($1);
 		if (tipoVar == $3.type) {
 			gen(ASIGNACION, $3.place, -1, $1);
 		} else if (tipoVar == REAL && $3.type == ENTERO) {
-			t = newTemp(REAL);
-			gen(INTTOREAL, $3.place, -1, t);
-			gen(ASIGNACION, t, -1, $1);
+			gen(INTTOREAL, $3.place, -1, $1);
 		} else {
 			yyerror("tipos incompatibles en la asignación");
 			YYABORT;
