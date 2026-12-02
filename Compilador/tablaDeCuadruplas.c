@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include "tablaDeCuadruplas.h"
+#include <stdlib.h>
 
 static Cuadrupla tabla[MAX_CUADRUPLAS];
 static int nextquad = 0;
@@ -18,7 +19,8 @@ void gen(NombreDeOperadorT operador, int argumento1, int argumento2, int resulta
 
 void imprimirCuadruplas(void) {
     const char *nombreOperador[] = {
-        "+int", "+real", "-int", "-real", "*int", "*real", "div", "/", "-int", "-real", "intToReal", "mod", ":="
+        "+int", "+real", "-int", "-real", "*int", "*real", "div", "/", "-int", "-real", "intToReal", "mod", ":=", 
+        "goto", "<", ">", "=", "<=", ">=", "<>"
     };
 
     printf("Tabla de Cuádruplas:\n");
@@ -33,9 +35,55 @@ void imprimirCuadruplas(void) {
             case MENOS_REAL:
                 printf("%d %s := %s %s\n", i + 1, consultarNombre(c.resultado), nombreOperador[c.operador], consultarNombre(c.argumento1));
                 break;
+            case GOTO:
+                printf("%d goto %d\n", i + 1, c.resultado + 1);
+                break;
+            case IF_MENOR:
+            case IF_MAYOR:
+            case IF_IGUAL:
+            case IF_MENOR_IGUAL:
+            case IF_MAYOR_IGUAL:
+            case IF_DISTINTO:
+                printf("%d %s %s %s goto\n", i + 1, c.resultado + 1);// if arg1 op arg2 goto destino+1
+                break;
             default:
                 printf("%d %s := %s %s %s\n", i + 1, consultarNombre(c.resultado), consultarNombre(c.argumento1), nombreOperador[c.operador], consultarNombre(c.argumento2));
                 break;
         }
+    }
+}
+
+int getNextquad(void){
+    return nextquad;
+}
+
+ListaBool *makelist(int quad){
+    ListaBool *l = malloc(sizeof(ListaBool));
+    l->posiciones[0] = quad;
+    l->n = 1;
+    return l;
+}
+
+ListaBool *merge(ListaBool *l1, ListaBool *l2){
+    ListaBool *nueva = malloc(sizeof(ListaBool));
+    nueva->n = 0;
+    if (l1 != NULL) {
+        for(int i = 0; i < l1->n; i++ ){
+            nueva->posiciones[nueva->n] = l1->posiciones[i];
+            nueva->n++;
+        }
+    }
+    if (l1 != NULL) {
+        for(int i = 0; i < l2->n; i++ ){
+            nueva->posiciones[nueva->n] = l2->posiciones[i];
+            nueva->n++;
+        }
+    }
+    return nueva;
+
+void backpatch(ListaBool *lista, int destino){
+    if (lista == NULL) return;
+    for(int i = 0; i < lista->n; i++){
+        tabla[lista->posiciones[i]].resultado = destino;
     }
 }
