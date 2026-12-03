@@ -23,11 +23,11 @@ typedef struct {
     NombreDeTipoT tipo;
 } Simbolo;
 
-int insertar(char *nombre, NombreDeTipoT tipo);
+int insertar(char *, NombreDeTipoT );
 void imprimir(void);
-int buscar(char *nombre);
-NombreDeTipoT consultarTipo(int pos);
-char *consultarNombre(int pos);
-int newTemp(NombreDeTipoT tipo);
+int buscar(char *);
+NombreDeTipoT consultarTipo(int );
+char *consultarNombre(int );
+int newTemp(NombreDeTipoT );
 
 #endif
