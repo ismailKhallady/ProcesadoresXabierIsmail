@@ -44,7 +44,7 @@ void imprimirCuadruplas(void) {
             case IF_MENOR_IGUAL:
             case IF_MAYOR_IGUAL:
             case IF_DISTINTO:
-                printf("%d %s %s %s goto\n", i + 1, c.resultado + 1);// if arg1 op arg2 goto destino+1
+                printf("%d if %s %s %s goto\n", i + 1, consultarNombre(c.resultado), nombreOperador[c.operador], consultarNombre(c.argumento1));// if arg1 op arg2 goto destino+1
                 break;
             default:
                 printf("%d %s := %s %s %s\n", i + 1, consultarNombre(c.resultado), consultarNombre(c.argumento1), nombreOperador[c.operador], consultarNombre(c.argumento2));
