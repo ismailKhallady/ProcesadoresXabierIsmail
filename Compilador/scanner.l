@@ -99,7 +99,6 @@ dosPuntosDR       :
 igualDR           =
 mayorDR           >
 menorDR           <
-potenciaDR        \^
 menorIgualDR      <=
 mayorIgualDR      >=
 distintoDR        <>
@@ -202,11 +201,10 @@ distintoDR        <>
 {menorIgualDR}         { return menorIgualTK; }
 {mayorIgualDR}         { return mayorIgualTK; }
 {distintoDR}         { return distintoTK; }
-{potenciaDR}      { return potenciaTK; }
 
 [ \t\r\n]+    { /* Ignorar espacios en blanco, tabuladores, retornos de carro y saltos de linea */ }
 
-.	{ //Permite que el resto de caracteres no hagan echo
+.	{ errorEnScanner("ERROR LEXICO: caracter no valido:", yytext); // Salta este error cuando sale cualquier otro caracter
 }
 
 %%

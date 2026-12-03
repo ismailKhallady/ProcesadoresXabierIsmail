@@ -116,16 +116,15 @@ extern int yydebug;
     menosTK = 317,                 /* menosTK  */
     porTK = 318,                   /* porTK  */
     divRealTK = 319,               /* divRealTK  */
-    potenciaTK = 320,              /* potenciaTK  */
-    parIzqTK = 321,                /* parIzqTK  */
-    parDerTK = 322,                /* parDerTK  */
-    corchIzqTK = 323,              /* corchIzqTK  */
-    corchDerTK = 324,              /* corchDerTK  */
-    comaTK = 325,                  /* comaTK  */
-    puntoYComaTK = 326,            /* puntoYComaTK  */
-    puntoTK = 327,                 /* puntoTK  */
-    dosPuntosTK = 328,             /* dosPuntosTK  */
-    UNARIO = 329                   /* UNARIO  */
+    parIzqTK = 320,                /* parIzqTK  */
+    parDerTK = 321,                /* parDerTK  */
+    corchIzqTK = 322,              /* corchIzqTK  */
+    corchDerTK = 323,              /* corchDerTK  */
+    comaTK = 324,                  /* comaTK  */
+    puntoYComaTK = 325,            /* puntoYComaTK  */
+    puntoTK = 326,                 /* puntoTK  */
+    dosPuntosTK = 327,             /* dosPuntosTK  */
+    UNARIO = 328                   /* UNARIO  */
   };
   typedef enum yytokentype yytoken_kind_t;
 #endif
@@ -145,7 +144,7 @@ union YYSTYPE
 	atributoExpresion expresion;
 	int place;
 
-#line 149 "parser.tab.h"
+#line 148 "parser.tab.h"
 
 };
 typedef union YYSTYPE YYSTYPE;
