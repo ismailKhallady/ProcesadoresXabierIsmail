@@ -20,7 +20,7 @@ void gen(NombreDeOperadorT operador, int argumento1, int argumento2, int resulta
 void imprimirCuadruplas(void) {
     const char *nombreOperador[] = {
         "+int", "+real", "-int", "-real", "*int", "*real", "div", "/", "-int", "-real", "intToReal", "mod", ":=", 
-        "goto", "<", ">", "=", "<=", ">=", "<>"
+        "goto", "<", ">", "=", "<=", ">=", "<>", "input", "output"
     };
 
     printf("Tabla de Cuádruplas:\n");
@@ -44,7 +44,13 @@ void imprimirCuadruplas(void) {
             case IF_MENOR_IGUAL:
             case IF_MAYOR_IGUAL:
             case IF_DISTINTO:
-                printf("%d if %s %s %s goto\n", i + 1, consultarNombre(c.resultado), nombreOperador[c.operador], consultarNombre(c.argumento1));// if arg1 op arg2 goto destino+1
+                printf("%d if %s %s %s goto %d\n", i + 1, consultarNombre(c.argumento1), nombreOperador[c.operador], consultarNombre(c.argumento2), c.resultado + 1);
+                break;
+            case INPUT:
+                printf("%d input %s\n", i + 1, consultarNombre(c.argumento1));
+                break;
+            case OUTPUT:
+                printf("%d output %s\n", i + 1, consultarNombre(c.argumento1));
                 break;
             default:
                 printf("%d %s := %s %s %s\n", i + 1, consultarNombre(c.resultado), consultarNombre(c.argumento1), nombreOperador[c.operador], consultarNombre(c.argumento2));
@@ -53,18 +59,18 @@ void imprimirCuadruplas(void) {
     }
 }
 
-int getNextquad(void){
+int getNextquad(void){ //devuelve nexquad
     return nextquad;
 }
 
-ListaBool *makelist(int quad){
+ListaBool *makelist(int quad){ //Crea una nueva ListaBool de tamaño listaBool y mete en la primera posicion quad
     ListaBool *l = malloc(sizeof(ListaBool));
     l->posiciones[0] = quad;
     l->n = 1;
     return l;
 }
 
-ListaBool *merge(ListaBool *l1, ListaBool *l2){
+ListaBool *merge(ListaBool *l1, ListaBool *l2){ //crea una nuva lista y copia los valores de l1 y luego los de l2
     ListaBool *nueva = malloc(sizeof(ListaBool));
     nueva->n = 0;
     if (l1 != NULL) {
@@ -73,15 +79,16 @@ ListaBool *merge(ListaBool *l1, ListaBool *l2){
             nueva->n++;
         }
     }
-    if (l1 != NULL) {
+    if (l2 != NULL) {
         for(int i = 0; i < l2->n; i++ ){
             nueva->posiciones[nueva->n] = l2->posiciones[i];
             nueva->n++;
         }
     }
     return nueva;
+}
 
-void backpatch(ListaBool *lista, int destino){
+void backpatch(ListaBool *lista, int destino){ //pone es los valores de lista en su parte resultado destino.
     if (lista == NULL) return;
     for(int i = 0; i < lista->n; i++){
         tabla[lista->posiciones[i]].resultado = destino;

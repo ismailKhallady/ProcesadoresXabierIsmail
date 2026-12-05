@@ -24,6 +24,8 @@
  //PARTE 1.2: Tipos de los valores que el scanner deja en yylval
 %union{
 	listaNombres ids;
+	ListaBool *next;
+	NombreDeOperadorT operador; 
 	NombreDeTipoT tipo;
 	char * cadena;    // identificadores y literales cadena
 	int entero;       // literales enteros
@@ -35,8 +37,11 @@
 
  //PARTE 1.3: Tokens. Los multivaluados llevan entre <> el campo del %union
  //declaracion del tipo
+%type <next> N instrucciones instruccion alternativa listaOpciones iteracion itCotaExp
+%type <place> M
+%type <operador> oprel
 %type <tipo> tipoBase dTipo
-%type <ids> listaId
+%type <ids> listaId listaDVar declEnt declSal declEntSal cabeceraAlg
 %type <expresion> expresion literal
 %type <place> operando
 
@@ -78,10 +83,14 @@
  /* ===================== 4.1 PROGRAMA ===================== */
 
 descAlgoritmo
-	: algoritmoTK identificadorTK puntoYComaTK cabeceraAlg bloqueAlg falgoritmoTK puntoTK	{ }
+	: algoritmoTK identificadorTK puntoYComaTK cabeceraAlg bloqueAlg falgoritmoTK puntoTK	{
+		for(int i = 0; i < $4.n; i++){
+			gen(OUTPUT, buscar($4.nombres[i]), -1, -1);
+		}
+	 }
 	;
 cabeceraAlg
-	: declGlobales declAF declEntSal comentarioTK	{ }
+	: declGlobales declAF declEntSal comentarioTK	{ $$ = $3; }
 	;
 bloqueAlg
 	: bloque comentarioTK	{ }
@@ -97,7 +106,7 @@ declAF
 	| /* vacio */	{ }
 	;
 bloque
-	: declaraciones instrucciones	{ }
+	: declaraciones instrucciones	{ backpatch($2, getNextquad()); }
 	;
 declaraciones
 	: declaracionTipo declaraciones	{ }
@@ -178,10 +187,18 @@ literal
 	;
 listaDVar
 	: listaId dosPuntosTK dTipo puntoYComaTK listaDVar	{
-															for (int i = $1.n - 1; i >= 0; i--)
+															$$.n = 0;
+															for (int i = $1.n - 1; i >= 0; i--){
               													insertar($1.nombres[i], $3);
+																$$.nombres[$$.n] = $1.nombres[i];
+																$$.n++;
+															}
+															for (int i = 0; i < $5.n; i++){
+																$$.nombres[$$.n] = $5.nombres[i];
+																$$.n++;
+															}
 	 													}
-	| /* vacio */	{ }
+	| /* vacio */	{ $$.n = 0; }
 	;
 listaId
 	: identificadorTK comaTK listaId	{ 
@@ -196,15 +213,19 @@ listaId
 	 					}
 	;
 declEntSal
-	: declEnt	{ }
-	| declEnt declSal	{ }
-	| declSal	{ }
+	: declEnt	{ $$.n = 0; }
+	| declEnt declSal	{ $$ = $2; }
+	| declSal	{ $$ = $1; }
 	;
 declEnt
-	: entTK listaDVar	{ }
+	: entTK listaDVar	{ 
+		for(int i = 0; i < $2.n; i++){
+			gen(INPUT, buscar($2.nombres[i]), -1, -1);
+		}
+	 }
 	;
 declSal
-	: salTK listaDVar	{ }
+	: salTK listaDVar	{ $$ = $2; }
 	;
 
  /* ===================== 4.1.4 EXPRESIONES =====================
@@ -383,10 +404,34 @@ expresion
 		$$.verdadero = NULL;
 		$$.falso = NULL;
 	}
-	| expresion yTK expresion	{ }
-	| expresion oTK expresion	{ }
-	| noTK expresion	{ }
-	| expresion oprel expresion %prec igualTK	{ }
+	| expresion yTK M expresion	{
+		backpatch($1.verdadero, $3);
+		$$.falso = merge($1.falso, $4.falso);
+		$$.verdadero = $4.verdadero;
+		$$.type = BOOLEANO;
+		$$.place = -1;
+	 }
+	| expresion oTK M expresion	{ 
+		backpatch($1.falso, $3);
+		$$.verdadero = merge($1.verdadero, $4.verdadero);
+		$$.falso = $4.falso;
+		$$.type = BOOLEANO;
+		$$.place = -1;
+	}
+	| noTK expresion	{ 
+		$$.verdadero = $2.falso;
+		$$.falso = $2.verdadero;
+		$$.type = BOOLEANO;
+		$$.place = -1;
+	}
+	| expresion oprel expresion %prec igualTK	{ 
+		$$.verdadero = makelist(getNextquad());
+		$$.falso = makelist(getNextquad() + 1);
+		gen($2, $1.place, $3.place, -1);
+		gen(GOTO, -1, -1, -1);
+		$$.type = BOOLEANO;
+		$$.place = -1;
+	}
 	| parIzqTK expresion parDerTK	{ $$ = $2; }
 	| operando	{ 
 			$$.place = $1; 
@@ -397,8 +442,22 @@ expresion
 	| literal	{ $$ = $1; }
 	| funcionLl	{ }
 	;
+M /*Para saber en que cuadrupla estamos y de esta manera sabemos donde esta una posicion y podemos saltar/volver ha ella GOTO 6*/
+	:	{ $$ = getNextquad(); }
+	;
+N /*crea un salto cuyo destio se ponde despues, para llegar a los fsi, fmietras, etc */
+	:	{ 
+		$$ = makelist(getNextquad());
+		gen(GOTO, -1, -1, -1);
+	}
+	;
 oprel
-	: menorTK | mayorTK | igualTK | menorIgualTK | mayorIgualTK | distintoTK	{ }
+	: menorTK	{ $$ = IF_MENOR; }
+	| mayorTK	{ $$ = IF_MAYOR; }
+	| igualTK	{ $$ = IF_IGUAL; }
+	| menorIgualTK	{ $$ = IF_MENOR_IGUAL; }
+	| mayorIgualTK	{ $$ = IF_MAYOR_IGUAL; }
+	| distintoTK	{ $$ = IF_DISTINTO; }
 	;
 operando
 	: identificadorTK	{ 
@@ -419,16 +478,19 @@ operando
  /* El ; separa instrucciones. Aceptamos ademas un ; final opcional, porque el
   * Ejemplo 3 del enunciado pone "fmientras;" justo antes de la postcondicion. */
 instrucciones
-	: instruccion puntoYComaTK instrucciones
-	| instruccion
+	: instruccion puntoYComaTK M instrucciones {
+		backpatch($1, $3);
+		$$ = $4;
+	}
+	| instruccion { $$ = $1; }
 	;
 
 instruccion
-	: continuarTK	{ }
-	| asignacion	{ }
-	| alternativa	{ }
-	| iteracion	{ }
-	| accionLl	{ }
+	: continuarTK	{ $$ = NULL; }
+	| asignacion	{ $$ = NULL; }
+	| alternativa	{ $$ = $1; }
+	| iteracion	{ $$ = $1; }
+	| accionLl	{ $$ = NULL; }
 	;
 asignacion
 	: operando asignacionTK expresion	{
@@ -444,18 +506,31 @@ asignacion
 	}
 	;
 alternativa
-	: siTK expresion entoncesTK instrucciones listaOpciones fsiTK	{ }
+	: siTK expresion entoncesTK M instrucciones N M listaOpciones fsiTK	{ 
+		backpatch($2.verdadero, $4);
+		backpatch($2.falso, $7);
+		$$ = merge($5, merge($6, $8));
+	}
 	;
 listaOpciones
-	: sinoSiTK expresion entoncesTK instrucciones listaOpciones	{ }
-	| /* vacio */	{ }
+	: sinoSiTK expresion entoncesTK M instrucciones N M listaOpciones	{
+		backpatch($2.verdadero, $4);
+		backpatch($2.falso, $7);
+		$$ = merge($5, merge($6, $8));
+	 }
+	| /* vacio */	{ $$ = NULL; }
 	;
 iteracion
-	: itCotaFija	{ }
-	| itCotaExp	{ }
+	: itCotaFija	{ $$ = NULL; }
+	| itCotaExp	{ $$ = $1; }
 	;
 itCotaExp
-	: mientrasTK expresion hacerTK instrucciones fmientrasTK	{ }
+	: mientrasTK M expresion hacerTK M instrucciones fmientrasTK	{
+		backpatch($3.verdadero, $5);
+		backpatch($6, $2);
+		gen(GOTO, -1, -1, $2);
+		$$ = $3.falso;
+	 }
 	;
 itCotaFija
 	: paraTK identificadorTK asignacionTK expresion hastaTK expresion hacerTK instrucciones fparaTK	{ }

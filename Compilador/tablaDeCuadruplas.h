@@ -26,6 +26,8 @@ typedef enum nombreDeOperadorT {
     IF_MENOR_IGUAL,
     IF_MAYOR_IGUAL,
     IF_DISTINTO,
+    INPUT,
+    OUTPUT,
 } NombreDeOperadorT;
 
 

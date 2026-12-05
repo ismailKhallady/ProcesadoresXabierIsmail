@@ -136,6 +136,8 @@ union YYSTYPE
 #line 25 "parser.y"
 
 	listaNombres ids;
+	ListaBool *next;
+	NombreDeOperadorT operador; 
 	NombreDeTipoT tipo;
 	char * cadena;    // identificadores y literales cadena
 	int entero;       // literales enteros
@@ -144,7 +146,7 @@ union YYSTYPE
 	atributoExpresion expresion;
 	int place;
 
-#line 148 "parser.tab.h"
+#line 150 "parser.tab.h"
 
 };
 typedef union YYSTYPE YYSTYPE;
