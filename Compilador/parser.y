@@ -445,7 +445,7 @@ expresion
 M /*Para saber en que cuadrupla estamos y de esta manera sabemos donde esta una posicion y podemos saltar/volver ha ella GOTO 6*/
 	:	{ $$ = getNextquad(); }
 	;
-N /*crea un salto cuyo destio se ponde despues, para llegar a los fsi, fmietras, etc */
+N /*crea un salto cuyo destino se pone despues, para llegar a los fsi, fmientras, etc */
 	:	{ 
 		$$ = makelist(getNextquad());
 		gen(GOTO, -1, -1, -1);
@@ -572,6 +572,26 @@ lLl
 
 %%
 
+void escribirTablas(void){
+	FILE *fts, *ftc;
+	imprimir(stdout);
+	imprimirCuadruplas(stdout);
+	fts = fopen("tablaSimbolos.txt", "w");
+	if (fts == NULL) {
+		printf("AVISO: no se pudo crear tablaSimbolos.txt\n");
+	} else {
+		imprimir(fts);
+		fclose(fts);
+	}
+	ftc = fopen("tablaCuadruplas.txt", "w");
+	if (ftc == NULL) {
+		printf("AVISO: no se pudo crear tablaCuadruplas.txt\n");
+	} else {
+		imprimirCuadruplas(ftc);
+		fclose(ftc);
+	}
+}
+
 int main(int argc, char **argv){
 	if (argc > 1) {
 		if ((yyin = fopen(argv[1], "r")) == NULL) {
@@ -582,10 +602,11 @@ int main(int argc, char **argv){
 		yyin = stdin;
 	if (yyparse() == 0) {
 		printf("COMPILADOR: el programa es sintacticamente correcto\n");
-		imprimir();
-		imprimirCuadruplas();
+		escribirTablas();
 		return EXIT_SUCCESS;
 	}
+	printf("COMPILADOR: se escriben las tablas hasta el primer error\n");
+	escribirTablas();
 	return EXIT_FAILURE;
 }
 

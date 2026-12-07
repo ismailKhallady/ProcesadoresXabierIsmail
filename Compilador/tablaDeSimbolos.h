@@ -5,6 +5,8 @@
 #define MAX_NOMBRE 100
 #define MAX_IDS 100
 
+#include <stdio.h>
+
 typedef enum nombreDeTipoT {
 	BOOLEANO,
 	CADENA,
@@ -24,7 +26,7 @@ typedef struct {
 } Simbolo;
 
 int insertar(char *, NombreDeTipoT );
-void imprimir(void);
+void imprimir(FILE *f);
 int buscar(char *);
 NombreDeTipoT consultarTipo(int );
 char *consultarNombre(int );

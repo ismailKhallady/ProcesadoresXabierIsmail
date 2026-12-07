@@ -17,26 +17,26 @@ void gen(NombreDeOperadorT operador, int argumento1, int argumento2, int resulta
     }
 }
 
-void imprimirCuadruplas(void) {
+void imprimirCuadruplas(FILE *f) {
     const char *nombreOperador[] = {
         "+int", "+real", "-int", "-real", "*int", "*real", "div", "/", "-int", "-real", "intToReal", "mod", ":=", 
         "goto", "<", ">", "=", "<=", ">=", "<>", "input", "output"
     };
 
-    printf("Tabla de Cuádruplas:\n");
+    fprintf(f, "Tabla de Cuádruplas:\n");
     for (int i = 0; i < nextquad; i++) {
         Cuadrupla c = tabla[i];
         switch (c.operador) {
             case ASIGNACION:
-                printf("%d %s := %s\n", i + 1, consultarNombre(c.resultado), consultarNombre(c.argumento1));
+                fprintf(f, "%d %s := %s\n", i + 1, consultarNombre(c.resultado), consultarNombre(c.argumento1));
                     break;
             case INTTOREAL:
             case MENOS_ENTERO:
             case MENOS_REAL:
-                printf("%d %s := %s %s\n", i + 1, consultarNombre(c.resultado), nombreOperador[c.operador], consultarNombre(c.argumento1));
+                fprintf(f, "%d %s := %s %s\n", i + 1, consultarNombre(c.resultado), nombreOperador[c.operador], consultarNombre(c.argumento1));
                 break;
             case GOTO:
-                printf("%d goto %d\n", i + 1, c.resultado + 1);
+                fprintf(f, "%d goto %d\n", i + 1, c.resultado + 1);
                 break;
             case IF_MENOR:
             case IF_MAYOR:
@@ -44,16 +44,16 @@ void imprimirCuadruplas(void) {
             case IF_MENOR_IGUAL:
             case IF_MAYOR_IGUAL:
             case IF_DISTINTO:
-                printf("%d if %s %s %s goto %d\n", i + 1, consultarNombre(c.argumento1), nombreOperador[c.operador], consultarNombre(c.argumento2), c.resultado + 1);
+                fprintf(f, "%d if %s %s %s goto %d\n", i + 1, consultarNombre(c.argumento1), nombreOperador[c.operador], consultarNombre(c.argumento2), c.resultado + 1);
                 break;
             case INPUT:
-                printf("%d input %s\n", i + 1, consultarNombre(c.argumento1));
+                fprintf(f, "%d input %s\n", i + 1, consultarNombre(c.argumento1));
                 break;
             case OUTPUT:
-                printf("%d output %s\n", i + 1, consultarNombre(c.argumento1));
+                fprintf(f, "%d output %s\n", i + 1, consultarNombre(c.argumento1));
                 break;
             default:
-                printf("%d %s := %s %s %s\n", i + 1, consultarNombre(c.resultado), consultarNombre(c.argumento1), nombreOperador[c.operador], consultarNombre(c.argumento2));
+                fprintf(f, "%d %s := %s %s %s\n", i + 1, consultarNombre(c.resultado), consultarNombre(c.argumento1), nombreOperador[c.operador], consultarNombre(c.argumento2));
                 break;
         }
     }

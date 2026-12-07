@@ -52,7 +52,7 @@ typedef struct {
 } atributoExpresion;
 
 void gen(NombreDeOperadorT , int , int , int );
-void imprimirCuadruplas(void);
+void imprimirCuadruplas(FILE *f);
 int getNextquad(void);
 ListaBool *makelist(int );
 ListaBool *merge(ListaBool *, ListaBool *);

@@ -20,12 +20,12 @@ int insertar(char *nombre, NombreDeTipoT tipo) {
 
 }
 
-void imprimir(void) {
+void imprimir(FILE *f) {
     const char *nombreTipo[] = {"BOOLEANO", "CADENA", "CARACTER", "ENTERO", "REAL"};
     
-    printf("Tabla de Símbolos:\n");
+    fprintf(f, "Tabla de Símbolos:\n");
     for(int i = 0; i < numSimbolos; i++) {
-        printf("Nombre: %s, Tipo: %s\n", tabla[i].nombre, nombreTipo[tabla[i].tipo]);
+        fprintf(f, "Nombre: %s, Tipo: %s\n", tabla[i].nombre, nombreTipo[tabla[i].tipo]);
     }
 }
 
