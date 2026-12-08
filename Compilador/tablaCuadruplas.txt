@@ -1,8 +1,0 @@
-Tabla de Cuádruplas:
-1 input a
-2 input b
-3 aux := a
-4 a := b
-5 b := aux
-6 output a
-7 output b

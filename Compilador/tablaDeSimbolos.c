@@ -8,16 +8,13 @@ static int numTemporales = 0;
 
 int insertar(char *nombre, NombreDeTipoT tipo) {
     int pos = buscar(nombre);
-    if(pos == -1) { // Verifica si el símbolo ya existe
+    if(pos == -1) { // si no existe se añade al final
         tabla[numSimbolos].tipo = tipo;
         tabla[numSimbolos].nombre = nombre;
         numSimbolos++;
         return numSimbolos - 1;
-    } else {
-        printf("AVISO: El símbolo '%s' ya existe en la tabla de símbolos.\n", nombre);
-        return pos;
     }
-
+    return pos; // si ya existe (literal repetido o variable de ent y sal) se reutiliza
 }
 
 void imprimir(FILE *f) {

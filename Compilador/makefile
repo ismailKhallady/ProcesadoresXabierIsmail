@@ -33,4 +33,4 @@ pruebas: compilador
 	@for f in programa*.alg; do echo "== $$f"; ./compilador $$f; done
 
 clean:
-	rm -f compilador parser.tab.* parser.output lex.yy.c *.o
+	rm -f compilador parser.tab.* parser.output lex.yy.c *.o tablaSimbolos.txt tablaCuadruplas.txt

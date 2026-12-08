@@ -1,0 +1,151 @@
+PRÁCTICA 2 - PROCESADORES DEL LENGUAJE
+Compilador de ProAlg con flex y bison
+Integrantes: (poned aquí vuestros nombres)
+
+========================================================================
+1. QUÉ HACE EL COMPILADOR
+========================================================================
+
+El compilador lee un programa escrito en el lenguaje algorítmico del
+enunciado (algoritmo ... falgoritmo.), comprueba que es correcto léxica y
+sintácticamente y genera código intermedio de tres direcciones en forma de
+cuádruplas, siguiendo el esquema de traducción dirigida por la sintaxis de
+las transparencias (tema 7.4).
+
+Al terminar muestra por pantalla dos tablas y las guarda también en
+ficheros:
+  - Tabla de símbolos   -> tablaSimbolos.txt
+  - Tabla de cuádruplas -> tablaCuadruplas.txt
+
+Lo que está implementado:
+
+  * Tabla de símbolos:
+    - Las variables de entrada/salida (ent / sal) y las variables locales
+      (var ... fvar) se guardan con su nombre y su tipo base (entero, real,
+      booleano, caracter, cadena).
+    - Los temporales (t1, t2, ...) y los literales numéricos que aparecen en
+      las expresiones también se guardan en la tabla, porque los operandos
+      de las cuádruplas son posiciones de la tabla de símbolos.
+    - Si un símbolo ya existe (un literal repetido o una variable que está
+      en ent y en sal) no se vuelve a insertar: se reutiliza su entrada.
+
+  * Expresiones aritméticas:
+    - +, -, *, / (división real), div (división entera), mod, - y + unarios
+      y paréntesis.
+    - Comprobación de tipos: hay un operador distinto para cada tipo (+int,
+      +real, *int, *real, ...). Si se mezclan entero y real, el entero se
+      convierte con una cuádrupla "inttoreal" en un temporal.
+    - div y mod solo admiten enteros.
+
+  * Asignación (id := expresión):
+    - Si los tipos coinciden se genera "id := E".
+    - Si se asigna un entero a una variable real se genera una sola
+      cuádrupla "id := inttoreal E".
+    - Asignar un real a un entero es un error de tipos.
+    - Usar una variable no declarada es un error.
+
+  * Expresiones booleanas (con backpatching):
+    - Comparaciones <, >, =, <=, >=, <> y operadores y, o, no.
+    - Cada expresión booleana tiene dos listas, verdadero y falso, con las
+      cuádruplas de salto pendientes. Se rellenan con backpatch cuando se
+      conoce el destino.
+
+  * Instrucciones estructuradas:
+    - Alternativa: si E1 -> I1 [] E2 -> I2 ... fsi
+    - Iteración:   mientras E hacer I fmientras
+    - Cada instrucción tiene su lista "next" con los saltos que van a la
+      instrucción siguiente.
+
+  * Entrada/salida:
+    - Al principio se genera una cuádrupla "input" por cada variable de
+      ent y al final una "output" por cada variable de sal.
+
+  * Errores: el compilador para en el primer error. En los errores
+    sintácticos y semánticos escribe además las tablas tal como estaban
+    hasta ese punto; en un error léxico termina directamente. Mensajes:
+    - ERROR LEXICO: caracter no valido
+    - PARSER: ERROR: syntax error, unexpected ..., expecting ...
+    - PARSER: ERROR: Variable no declarada
+    - PARSER: ERROR: tipos incompatibles en la suma / resta / asignación ...
+
+  Limitaciones: las declaraciones de tipos (tuplas, tablas, punteros),
+  constantes, acciones y funciones se reconocen sintácticamente, pero no se
+  guardan en la tabla ni generan código.
+
+========================================================================
+2. CARACTERÍSTICAS DEL LÉXICO Y LA GRAMÁTICA
+========================================================================
+
+Ficheros:
+  scanner.l             analizador léxico (flex)
+  parser.y              analizador sintáctico y traducción (bison)
+  tablaDeSimbolos.c/.h  tabla de símbolos (insertar, buscar,
+                        consultarTipo, consultarNombre, newTemp, imprimir)
+  tablaDeCuadruplas.c/.h tabla de cuádruplas (gen, getNextquad,
+                        imprimirCuadruplas) y listas para backpatching
+                        (makelist, merge, backpatch)
+  makefile
+  programa1.alg, programa2.alg, programa3.alg   ejemplos del enunciado
+  error1.alg            ejemplo con un error
+
+Léxico:
+  - Cada palabra reservada tiene su propio token (algoritmoTK, varTK,
+    siTK, ...).
+  - Hay un token distinto para cada tipo de literal: literalEnteroTK,
+    literalRealTK, literalCaracterTK, literalCadenaTK, verdaderoTK y
+    falsoTK. Los enteros y reales pasan su valor al parser con yylval.
+  - Los identificadores pasan su nombre (copiado con strdup) con yylval.
+  - Los comentarios { ... } se devuelven como un token (comentarioTK),
+    porque en la gramática del enunciado aparecen la precondición y la
+    postcondición.
+  - Los espacios, tabuladores y saltos de línea se ignoran.
+  - Cualquier otro carácter da un error léxico.
+  - El operador potencia no se incluye (no se pide en la práctica).
+
+Gramática:
+  - Es la gramática del enunciado, con 0 conflictos en bison.
+  - Las expresiones aritméticas y booleanas del enunciado (exp_a y exp_b)
+    se han unido en un solo no terminal "expresion", porque si no la
+    gramática es ambigua (un identificador puede ser de los dos tipos).
+    La precedencia y asociatividad se dan con %left, %right y %nonassoc.
+  - El ";" después de ftipo, fconst y fvar es opcional, porque el
+    enunciado lo pone pero sus ejemplos no.
+  - Se han añadido los marcadores vacíos de las transparencias:
+      M -> vacío   guarda nextquad (destino de un salto)
+      N -> vacío   genera un "goto" sin destino (para saltar al final de
+                   un si cuando termina una de sus ramas)
+  - Atributos (%union): una expresión lleva place (posición en la tabla de
+    símbolos), type (tipo) y las listas verdadero y falso; las
+    instrucciones llevan su lista next.
+
+Formato de las cuádruplas en la tabla:
+  n  x := y op z         operación binaria
+  n  x := op y           unaria (inttoreal, menos unario)
+  n  x := y              asignación
+  n  if x oprel y goto m salto condicional
+  n  goto m              salto incondicional
+  n  input x / output x  entrada / salida
+
+========================================================================
+3. PASOS PARA COMPROBAR EL FUNCIONAMIENTO
+========================================================================
+
+Requisitos: Linux (o WSL) con gcc, flex, bison y make.
+
+  1. Compilar:
+       make
+     Se genera el ejecutable "compilador" (sin warnings).
+
+  2. Ejecutar con un programa:
+       ./compilador programa1.alg
+     Muestra si el programa es correcto, la tabla de símbolos y la tabla
+     de cuádruplas, y crea tablaSimbolos.txt y tablaCuadruplas.txt.
+
+  3. Ejecutar todos los ejemplos seguidos:
+       make pruebas
+
+  4. Borrar los ficheros generados:
+       make clean
+
+  Las tablas que salen con programa1, programa2 y programa3 coinciden con
+  las del enunciado.

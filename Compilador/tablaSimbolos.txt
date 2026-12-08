@@ -1,4 +1,0 @@
-Tabla de Símbolos:
-Nombre: a, Tipo: ENTERO
-Nombre: b, Tipo: ENTERO
-Nombre: aux, Tipo: ENTERO
