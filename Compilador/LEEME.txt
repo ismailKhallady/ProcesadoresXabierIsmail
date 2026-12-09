@@ -1,6 +1,6 @@
 PRÁCTICA 2 - PROCESADORES DEL LENGUAJE
 Compilador de ProAlg con flex y bison
-Integrantes: (poned aquí vuestros nombres)
+Integrantes: Xabier Villegas  e Ismail Khallady
 
 ========================================================================
 1. QUÉ HACE EL COMPILADOR
@@ -50,7 +50,7 @@ Lo que está implementado:
       cuádruplas de salto pendientes. Se rellenan con backpatch cuando se
       conoce el destino.
 
-  * Instrucciones estructuradas:
+  * Instrucciones estructuradas (control de flujo):
     - Alternativa: si E1 -> I1 [] E2 -> I2 ... fsi
     - Iteración:   mientras E hacer I fmientras
     - Cada instrucción tiene su lista "next" con los saltos que van a la
@@ -86,7 +86,7 @@ Ficheros:
                         (makelist, merge, backpatch)
   makefile
   programa1.alg, programa2.alg, programa3.alg   ejemplos del enunciado
-  error1.alg            ejemplo con un error
+  error1.alg            ejemplo con un error(programa de prueba creado por nosotros para hacer pruebas de error)
 
 Léxico:
   - Cada palabra reservada tiene su propio token (algoritmoTK, varTK,
@@ -147,5 +147,4 @@ Requisitos: Linux (o WSL) con gcc, flex, bison y make.
   4. Borrar los ficheros generados:
        make clean
 
-  Las tablas que salen con programa1, programa2 y programa3 coinciden con
-  las del enunciado.
+
