@@ -2,9 +2,7 @@ PRÁCTICA 2 - PROCESADORES DEL LENGUAJE
 Compilador de ProAlg con flex y bison
 Integrantes: Xabier Villegas  e Ismail Khallady
 
-========================================================================
 1. QUÉ HACE EL COMPILADOR
-========================================================================
 
 El compilador lee un programa escrito en el lenguaje algorítmico del
 enunciado (algoritmo ... falgoritmo.), comprueba que es correcto léxica y
@@ -12,7 +10,7 @@ sintácticamente y genera código intermedio de tres direcciones en forma de
 cuádruplas, siguiendo el esquema de traducción dirigida por la sintaxis de
 las transparencias (tema 7.4).
 
-Al terminar muestra por pantalla dos tablas y las guarda también en
+Al terminar, muestra por pantalla dos tablas y las guarda también en
 ficheros:
   - Tabla de símbolos   -> tablaSimbolos.txt
   - Tabla de cuádruplas -> tablaCuadruplas.txt
@@ -60,10 +58,10 @@ Lo que está implementado:
     - Al principio se genera una cuádrupla "input" por cada variable de
       ent y al final una "output" por cada variable de sal.
 
-  * Errores: el compilador para en el primer error. En los errores
-    sintácticos y semánticos escribe además las tablas tal como estaban
+  * Errores: el compilador se para en el primer error. En los errores
+    sintácticos y semánticos escribe además las tablas tal y como estaban
     hasta ese punto; en un error léxico termina directamente. Mensajes:
-    - ERROR LEXICO: caracter no valido
+    - ERROR LEXICO: caracter no válido
     - PARSER: ERROR: syntax error, unexpected ..., expecting ...
     - PARSER: ERROR: Variable no declarada
     - PARSER: ERROR: tipos incompatibles en la suma / resta / asignación ...
@@ -72,9 +70,7 @@ Lo que está implementado:
   constantes, acciones y funciones se reconocen sintácticamente, pero no se
   guardan en la tabla ni generan código.
 
-========================================================================
 2. CARACTERÍSTICAS DEL LÉXICO Y LA GRAMÁTICA
-========================================================================
 
 Ficheros:
   scanner.l             analizador léxico (flex)
@@ -100,7 +96,6 @@ Léxico:
     postcondición.
   - Los espacios, tabuladores y saltos de línea se ignoran.
   - Cualquier otro carácter da un error léxico.
-  - El operador potencia no se incluye (no se pide en la práctica).
 
 Gramática:
   - Es la gramática del enunciado, con 0 conflictos en bison.
@@ -108,8 +103,9 @@ Gramática:
     se han unido en un solo no terminal "expresion", porque si no la
     gramática es ambigua (un identificador puede ser de los dos tipos).
     La precedencia y asociatividad se dan con %left, %right y %nonassoc.
-  - El ";" después de ftipo, fconst y fvar es opcional, porque el
-    enunciado lo pone pero sus ejemplos no.
+  - El ";" después de ftipo, fconst y fvar es opcional, dado que en los ejemplos
+    no aparecen al final de las declaraciones pero en el enunciado de la práctica, 
+    en el apartado de declaracione si que aparece el punto y coma.
   - Se han añadido los marcadores vacíos de las transparencias:
       M -> vacío   guarda nextquad (destino de un salto)
       N -> vacío   genera un "goto" sin destino (para saltar al final de
@@ -126,11 +122,9 @@ Formato de las cuádruplas en la tabla:
   n  goto m              salto incondicional
   n  input x / output x  entrada / salida
 
-========================================================================
 3. PASOS PARA COMPROBAR EL FUNCIONAMIENTO
-========================================================================
 
-Requisitos: Linux (o WSL) con gcc, flex, bison y make.
+Requisitos: Linux (o WSL en Windows) con gcc, flex, bison y make.
 
   1. Compilar:
        make
@@ -138,7 +132,7 @@ Requisitos: Linux (o WSL) con gcc, flex, bison y make.
 
   2. Ejecutar con un programa:
        ./compilador programa1.alg
-     Muestra si el programa es correcto, la tabla de símbolos y la tabla
+     Muestra si el programa1 es correcto, la tabla de símbolos, la tabla
      de cuádruplas, y crea tablaSimbolos.txt y tablaCuadruplas.txt.
 
   3. Ejecutar todos los ejemplos seguidos:

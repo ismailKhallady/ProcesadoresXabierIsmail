@@ -1,0 +1,20 @@
+Tabla de Cuádruplas:
+1 input n
+2 input m
+3 i := 0
+4 suma := 0
+5 comb := m
+6 if i < n goto 8
+7 goto 19
+8 t1 := suma +int comb
+9 suma := t1
+10 t2 := m -int i
+11 t3 := t2 -int 1
+12 t4 := comb *int t3
+13 t5 := i +int 2
+14 t6 := t4 div t5
+15 comb := t6
+16 t7 := i +int 1
+17 i := t7
+18 goto 6
+19 output suma
